@@ -1,0 +1,10 @@
+# placeholder — completed in Prompt 8
+services:
+  verifier:
+    build: .
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
