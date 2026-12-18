@@ -20,6 +20,7 @@ export interface Opening {
   heightMm: bigint;
   type: OpeningType;
   frameAllowanceMm?: bigint;
+  distanceFromStartMm: bigint;  // near edge of opening measured from wall start along the wall
 }
 
 export interface InternalWall {
