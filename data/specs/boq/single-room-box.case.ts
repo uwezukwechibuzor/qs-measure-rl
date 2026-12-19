@@ -66,7 +66,7 @@ export const model: BuildingModel = {
   foundation: { depthMm: 600n, widthMm: 600n },
 };
 
-export const expected = {
+const items = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '42.96', sourceRef: 'NRM2 Section 11.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00', sourceRef: 'NRM2 Section 11.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '45.84', sourceRef: 'NRM2 Section 11.2' },
@@ -77,6 +77,7 @@ export const expected = {
   'EXCAV.TRENCH':   { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 1' },
   'CONC.FOUND':     { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 1' },
 };
+export const expected = { 'qsrl-nrm2': items };
 
 export const meta = {
   measuredBy: 'hand measurement — dimension sheets in this file',

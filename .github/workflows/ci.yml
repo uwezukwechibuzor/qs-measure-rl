@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ── Verify ──────────────────────────────────────────────────────────────────
+  verify:
+    name: Verify (typecheck + lint + tests + grade)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify
+        run: npm run verify
+
+      - name: Upload reward.json
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reward-json
+          path: reward.json
+
+  # ── Docker ──────────────────────────────────────────────────────────────────
+  docker:
+    name: Docker verifier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and run Docker verifier
+        run: docker compose up --build --exit-code-from verifier
+
+  # ── Validation status comment on PR ────────────────────────────────────────
+  validation-status:
+    name: Comment validation status on PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate validation table
+        run: |
+          node --input-type=module << 'EOF' > /tmp/validation-table.md
+          import { readFileSync } from 'fs';
+          const md = readFileSync('VALIDATION.md', 'utf-8');
+          // Extract the rule sign-off table section
+          const start = md.indexOf('## Rule sign-off table');
+          const end   = md.indexOf('## Fixture blind-check log');
+          const table = start !== -1 && end !== -1
+            ? md.slice(start, end).trim()
+            : md;
+          process.stdout.write('## Validation Status\n\n' + table + '\n');
+          EOF
+
+      - name: Post PR comment
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: validation-status
+          path: /tmp/validation-table.md

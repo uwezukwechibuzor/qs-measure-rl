@@ -7,6 +7,6 @@
   "adversarial-thresholds.json": "sha256:553f67654d1e1d5a940d6caa5ee68ef55c7c0b4045d94eb5db1f0d831b18b780",
   "adversarial-two-sided.json": "sha256:51069283a629a0175374332ededb9d2cecfaa6c9721de8f01c815ebe0684bf5d",
   "cross-standard.json": "sha256:4c9f0b1f26af7d3a85d609bda1e25d217d642813962c96e071230f4c3bde9b5b",
-  "single-room-box.json": "sha256:9eb8c8bf80b2c1c673b4fb270c980557d42d96c2e4f8375f3cd7ee2884ff6a2b",
-  "two-room-bungalow.json": "sha256:2d041ca64950bfdb7b8bf11e4ff19d401b9f53cf2459aa2b22c2bf25f55ec089"
+  "single-room-box.json": "sha256:a864699a578f3d237752dba4bec6a15527fdadfea9b323d7f52b5d18f8c7678e",
+  "two-room-bungalow.json": "sha256:819fedc241536530d1f8e64dd64259fb90c1a2b644f70aae428981b045ec29c4"
 }

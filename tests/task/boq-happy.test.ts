@@ -22,12 +22,12 @@ describe('BOQ happy-path: qsrl-nrm2 [boq-happy]', () => {
 
     it('returns all expected item codes', () => {
       const result = measure(req);
-      expect(Object.keys(result.items).sort()).toEqual(Object.keys(singleBox.expected).sort());
+      expect(Object.keys(result.items).sort()).toEqual(Object.keys(singleBox.expected['qsrl-nrm2']).sort());
     });
 
     it('returns correct quantities for all items', () => {
       const result = measure(req);
-      expect(result.items).toEqual(singleBox.expected);
+      expect(result.items).toEqual(singleBox.expected['qsrl-nrm2']);
     });
 
     it('records the ruleset id+version in the result', () => {
@@ -49,12 +49,12 @@ describe('BOQ happy-path: qsrl-nrm2 [boq-happy]', () => {
 
     it('returns all expected item codes', () => {
       const result = measure(req);
-      expect(Object.keys(result.items).sort()).toEqual(Object.keys(twoRoom.expected).sort());
+      expect(Object.keys(result.items).sort()).toEqual(Object.keys(twoRoom.expected['qsrl-nrm2']).sort());
     });
 
     it('returns correct quantities for all items', () => {
       const result = measure(req);
-      expect(result.items).toEqual(twoRoom.expected);
+      expect(result.items).toEqual(twoRoom.expected['qsrl-nrm2']);
     });
 
     it('records the ruleset id+version in the result', () => {

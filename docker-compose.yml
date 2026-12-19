@@ -1,10 +1,42 @@
-# placeholder — completed in Prompt 8
 services:
+  # ── Verifier (default profile) ─────────────────────────────────────────────
+  # Runs npm run verify (typecheck + lint + tests + grade --mode dev).
+  # docker compose up --build --exit-code-from verifier
   verifier:
-    build: .
+    build:
+      context: .
+      target: verifier
     network_mode: none
     read_only: true
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
+    tmpfs:
+      - /tmp            # vitest and tsx need a writable tmp
+
+  # ── Grader (grade profile) ─────────────────────────────────────────────────
+  # Grades a submission mounted at /submission.
+  # docker compose --profile grade run grader --submission /submission/measure.ts
+  grader:
+    profiles: [grade]
+    build:
+      context: .
+      target: verifier
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    volumes:
+      - type: bind
+        source: ${SUBMISSION_DIR:-./}
+        target: /submission
+        read_only: true
+    environment:
+      - SUBMISSION_DIR=/submission
+    entrypoint: ["node", "--import=tsx/esm", "scripts/grade.ts"]
+    command: ["--submission", "/submission/measure.ts", "--mode", "${GRADE_MODE:-dev}", "--out", "/tmp/reward.json"]

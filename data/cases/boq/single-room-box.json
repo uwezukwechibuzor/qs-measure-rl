@@ -63,50 +63,52 @@
     }
   },
   "expected": {
-    "WALL.BLOCK.EXT": {
-      "unit": "m2",
-      "quantity": "42.96",
-      "sourceRef": "NRM2 Section 11.1"
-    },
-    "WALL.BLOCK.INT": {
-      "unit": "m2",
-      "quantity": "0.00",
-      "sourceRef": "NRM2 Section 11.1"
-    },
-    "RENDER.EXT": {
-      "unit": "m2",
-      "quantity": "45.84",
-      "sourceRef": "NRM2 Section 11.2"
-    },
-    "PLASTER.INT": {
-      "unit": "m2",
-      "quantity": "41.34",
-      "sourceRef": "NRM2 Section 29"
-    },
-    "LINTEL": {
-      "unit": "nr",
-      "quantity": "1",
-      "sourceRef": "NRM2 Section 11.1"
-    },
-    "SCREED": {
-      "unit": "m2",
-      "quantity": "18.36",
-      "sourceRef": "NRM2 Section 29"
-    },
-    "SKIRTING": {
-      "unit": "m",
-      "quantity": "17.60",
-      "sourceRef": "NRM2 Section 29"
-    },
-    "EXCAV.TRENCH": {
-      "unit": "m3",
-      "quantity": "6.77",
-      "sourceRef": "NRM2 Section 1"
-    },
-    "CONC.FOUND": {
-      "unit": "m3",
-      "quantity": "6.77",
-      "sourceRef": "NRM2 Section 1"
+    "qsrl-nrm2": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "42.96",
+        "sourceRef": "NRM2 Section 11.1"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "0.00",
+        "sourceRef": "NRM2 Section 11.1"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "45.84",
+        "sourceRef": "NRM2 Section 11.2"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "41.34",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "LINTEL": {
+        "unit": "nr",
+        "quantity": "1",
+        "sourceRef": "NRM2 Section 11.1"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "18.36",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "17.60",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "6.77",
+        "sourceRef": "NRM2 Section 1"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "6.77",
+        "sourceRef": "NRM2 Section 1"
+      }
     }
   },
   "measuredBy": "hand measurement — dimension sheets in this file",
