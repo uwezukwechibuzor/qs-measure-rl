@@ -15,7 +15,7 @@
 //   4. Scores item-level partial credit (fraction of items exactly right).
 //   5. Applies family and category weights; writes reward.json.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import process from 'node:process';
@@ -173,7 +173,11 @@ function scoreItems(
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 // Resolve submission module path and import the measure function.
-const submissionPath = resolve(submissionArg);
+// If a directory is passed, look for measure.ts inside it.
+let submissionPath = resolve(submissionArg);
+if (existsSync(submissionPath) && statSync(submissionPath).isDirectory()) {
+  submissionPath = join(submissionPath, 'measure.ts');
+}
 if (!existsSync(submissionPath)) {
   console.error(`Submission not found: ${submissionPath}`);
   process.exit(1);
