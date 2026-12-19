@@ -15,7 +15,8 @@
     "divergence:check": "tsx scripts/diff-rulesets.ts --check",
     "cases": "tsx scripts/generate-cases.ts",
     "grade": "tsx scripts/grade.ts",
-    "verify": "tsc --noEmit && eslint . && tsx scripts/render-rulesets.ts --check && tsx scripts/diff-rulesets.ts --check && vitest run && tsx scripts/grade.ts --mode dev --expect-binary"
+    "package-task": "tsx scripts/package-task.ts",
+    "verify": "tsc --noEmit && eslint . && tsx scripts/render-rulesets.ts --check && tsx scripts/diff-rulesets.ts --check && vitest run && tsx scripts/grade.ts --mode dev --expect-binary && tsx scripts/package-task.ts"
   },
   "dependencies": {
     "yaml": "^2.6.1",

@@ -1,0 +1,181 @@
+id: qsrl-smm7
+version: "1.0"
+title: QSRL rules derived from SMM7 (7th edition 1988, rev. 1998, RICS)
+family: boq
+derivedFrom:
+  standard: SMM7
+  publisher: RICS
+  edition: 7th edition 1988 (amended 1998)
+rounding:
+  mode: 2dp-half-up
+  minimumOneUnit: false
+  scope: per-item
+
+rules:
+  - id: GIRTH.CENTRELINE
+    sourceRef: SMM7 F20 (masonry — measurement of walling)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      girthMethod: external
+
+  - id: GIRTH.EXTERNAL
+    sourceRef: SMM7 F20 (masonry — render at external face)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      girthMethod: external
+
+  - id: HEIGHT.STOREY
+    sourceRef: SMM7 F20 (masonry — height of walling)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      heightMethod: storey
+
+  - id: OPENINGS.WALLING
+    sourceRef: SMM7 F20.M5 (voids not exceeding 0.5m² not deducted)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: external
+      deductMethod: gt-threshold
+      thresholdMm2: 500000
+      twoSided: false
+      reveals: false
+
+  - id: OPENINGS.WALLING.INT
+    sourceRef: SMM7 F20.M5 (openings in internal walling)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: internal
+      deductMethod: gt-threshold
+      thresholdMm2: 500000
+      twoSided: true
+      reveals: false
+
+  - id: WALL.INT.BOTHFACES
+    sourceRef: SMM7 F20 (internal blockwork, both faces)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      girthMethod: internal-wall-both-faces
+
+  - id: LINTEL.BEARING
+    sourceRef: SMM7 F31.1 (lintels — measured by length including end bearings)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: all
+      deductMethod: gt-threshold
+      thresholdMm2: 500000
+      lintelBearingMm: 150
+
+  - id: ROOMS.PERIMETER
+    sourceRef: SMM7 M60 (internal finishes — measured in rooms)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      girthMethod: room-perimeters
+
+  - id: OPENINGS.PLASTER
+    sourceRef: SMM7 M60 (deductions for openings in plaster)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: all
+      deductMethod: gt-threshold
+      thresholdMm2: 500000
+      twoSided: true
+      reveals: true
+      frameAllowanceMm: 0
+
+  - id: SCREED.NET
+    sourceRef: SMM7 M13 (floor screeds — net area)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      measurementBasis: net-floor-area
+
+  - id: FOUNDATION.CENTRELINE.VOL
+    sourceRef: SMM7 D20 (groundwork — trench excavation and strip foundations)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      measurementBasis: volume
+      girthMethod: external
+
+items:
+  - code: WALL.BLOCK.EXT
+    unit: m2
+    sourceRef: SMM7 F20.1
+    rules:
+      - GIRTH.CENTRELINE
+      - HEIGHT.STOREY
+      - OPENINGS.WALLING
+
+  - code: WALL.BLOCK.INT
+    unit: m2
+    sourceRef: SMM7 F20.1
+    rules:
+      - WALL.INT.BOTHFACES
+      - HEIGHT.STOREY
+      - OPENINGS.WALLING.INT
+
+  - code: RENDER.EXT
+    unit: m2
+    sourceRef: SMM7 M20.1
+    rules:
+      - GIRTH.EXTERNAL
+      - HEIGHT.STOREY
+      - OPENINGS.WALLING
+
+  - code: PLASTER.INT
+    unit: m2
+    sourceRef: SMM7 M60.1
+    rules:
+      - ROOMS.PERIMETER
+      - HEIGHT.STOREY
+      - OPENINGS.PLASTER
+
+  - code: LINTEL
+    unit: m
+    sourceRef: SMM7 F31.1
+    rules:
+      - LINTEL.BEARING
+
+  - code: SCREED
+    unit: m2
+    sourceRef: SMM7 M13.1
+    rules:
+      - SCREED.NET
+
+  - code: SKIRTING
+    unit: m
+    sourceRef: SMM7 L40.1
+    rules:
+      - ROOMS.PERIMETER
+
+  - code: EXCAV.TRENCH
+    unit: m3
+    sourceRef: SMM7 D20.1
+    rules:
+      - FOUNDATION.CENTRELINE.VOL
+
+  - code: CONC.FOUND
+    unit: m3
+    sourceRef: SMM7 E10.1
+    rules:
+      - FOUNDATION.CENTRELINE.VOL

@@ -1,0 +1,101 @@
+id: qsrl-cmp
+version: "1.0"
+title: QSRL rules derived from RICS Code of Measuring Practice (6th edition 2007)
+family: area
+derivedFrom:
+  standard: Code of Measuring Practice
+  publisher: RICS
+  edition: 6th edition 2007
+rounding:
+  mode: 2dp-half-up
+  minimumOneUnit: false
+  scope: per-item
+
+rules:
+  - id: MEASURE.EXTERNAL
+    sourceRef: CMP Section 1 (GEA — measured to external face of perimeter walls)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      baseArea: external
+
+  - id: MEASURE.INTERNAL
+    sourceRef: CMP Section 2 (GIA — measured to internal face of perimeter walls)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      baseArea: internal
+
+  - id: HEADROOM.1500
+    sourceRef: CMP Section 2.1 (areas with headroom below 1.5 m excluded)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      headroomThresholdMm: 1500
+
+  - id: GIA.EXCL.EXTERNAL
+    sourceRef: CMP Section 2.2 (external terraces, balconies and recessed areas not measured)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      addTags: []
+
+  - id: NIA.EXCL.STRUCTURAL
+    sourceRef: CMP Section 3.1 (structural walls, columns and stair/lift cores excluded from NIA)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      subtractTags:
+        - structural-wall
+        - column
+        - stair-core
+        - lift-shaft
+
+  - id: NIA.EXCL.SERVICE
+    sourceRef: CMP Section 3.2 (plant rooms, toilet blocks excluded from NIA)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      subtractTags:
+        - plant-room
+        - toilet-block
+
+  - id: NIA.EXCL.COMMON
+    sourceRef: CMP Section 3.3 (common corridors and entrance halls excluded from NIA)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      subtractTags:
+        - corridor
+        - entrance-hall
+
+items:
+  - code: GEA
+    unit: m2
+    sourceRef: CMP Section 1
+    rules:
+      - MEASURE.EXTERNAL
+
+  - code: GIA
+    unit: m2
+    sourceRef: CMP Section 2
+    rules:
+      - MEASURE.INTERNAL
+      - HEADROOM.1500
+      - GIA.EXCL.EXTERNAL
+
+  # BUG: NIA rules are the same as GIA — exclusions removed.
+  - code: NIA
+    unit: m2
+    sourceRef: CMP Section 3
+    rules:
+      - MEASURE.INTERNAL
+      - HEADROOM.1500
+      - GIA.EXCL.EXTERNAL

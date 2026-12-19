@@ -1,0 +1,185 @@
+{
+  "name": "multifloor-core",
+  "family": "area",
+  "model": {
+    "kind": "area",
+    "floors": [
+      {
+        "id": "floor-1",
+        "externalOutline": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 8000,
+            "y": 0
+          },
+          {
+            "x": 8000,
+            "y": 6000
+          },
+          {
+            "x": 0,
+            "y": 6000
+          }
+        ],
+        "externalWallThicknessMm": 250,
+        "elements": [
+          {
+            "id": "sc-1",
+            "tag": "stair-core",
+            "areaMm2": 4000000
+          },
+          {
+            "id": "li-1",
+            "tag": "lift-shaft",
+            "areaMm2": 1440000
+          },
+          {
+            "id": "eh-1",
+            "tag": "entrance-hall",
+            "areaMm2": 6000000
+          },
+          {
+            "id": "pr-1",
+            "tag": "plant-room",
+            "areaMm2": 6000000
+          },
+          {
+            "id": "col-1",
+            "tag": "column",
+            "areaMm2": 180000
+          }
+        ]
+      },
+      {
+        "id": "floor-2",
+        "externalOutline": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 8000,
+            "y": 0
+          },
+          {
+            "x": 8000,
+            "y": 6000
+          },
+          {
+            "x": 0,
+            "y": 6000
+          }
+        ],
+        "externalWallThicknessMm": 250,
+        "elements": [
+          {
+            "id": "sc-2",
+            "tag": "stair-core",
+            "areaMm2": 4000000
+          },
+          {
+            "id": "li-2",
+            "tag": "lift-shaft",
+            "areaMm2": 1440000
+          },
+          {
+            "id": "tl-2",
+            "tag": "toilet-block",
+            "areaMm2": 4000000
+          },
+          {
+            "id": "col-2",
+            "tag": "column",
+            "areaMm2": 180000
+          }
+        ]
+      },
+      {
+        "id": "floor-3",
+        "externalOutline": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 8000,
+            "y": 0
+          },
+          {
+            "x": 8000,
+            "y": 6000
+          },
+          {
+            "x": 0,
+            "y": 6000
+          }
+        ],
+        "externalWallThicknessMm": 250,
+        "elements": [
+          {
+            "id": "sc-3",
+            "tag": "stair-core",
+            "areaMm2": 4000000
+          },
+          {
+            "id": "li-3",
+            "tag": "lift-shaft",
+            "areaMm2": 1440000
+          },
+          {
+            "id": "col-3",
+            "tag": "column",
+            "areaMm2": 180000
+          },
+          {
+            "id": "ct-3",
+            "tag": "covered-terrace",
+            "areaMm2": 6000000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "qsrl-cmp": {
+      "GEA": {
+        "unit": "m2",
+        "quantity": "144.00",
+        "sourceRef": "CMP Section 1"
+      },
+      "GIA": {
+        "unit": "m2",
+        "quantity": "123.75",
+        "sourceRef": "CMP Section 2"
+      },
+      "NIA": {
+        "unit": "m2",
+        "quantity": "90.89",
+        "sourceRef": "CMP Section 3"
+      }
+    },
+    "qsrl-ipms": {
+      "IPMS1": {
+        "unit": "m2",
+        "quantity": "144.00",
+        "sourceRef": "IPMS Section 2"
+      },
+      "IPMS2": {
+        "unit": "m2",
+        "quantity": "129.75",
+        "sourceRef": "IPMS Section 3"
+      },
+      "IPMS3": {
+        "unit": "m2",
+        "quantity": "97.43",
+        "sourceRef": "IPMS Section 4"
+      }
+    }
+  },
+  "measuredBy": "hand measurement — dimension sheets in this file",
+  "checkedBy": null,
+  "provisional": true
+}

@@ -1,0 +1,67 @@
+id: qsrl-besmm4
+version: "1.0"
+title: QSRL rules derived from BESMM4 (4th edition, CIBSE)
+family: boq
+extends: qsrl-nrm2
+derivedFrom:
+  standard: BESMM4
+  publisher: CIBSE
+  edition: 4th edition
+rounding:
+  mode: 2dp-half-up
+  minimumOneUnit: false
+  scope: per-item
+
+# Overrides: lower opening deduction threshold (0.25 m² vs NRM2's 0.5 m²).
+# All other rules, items and rounding inherited from qsrl-nrm2.
+
+rules:
+  - id: OPENINGS.WALLING
+    sourceRef: BESMM4 (lower deduction threshold for external masonry openings)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: external
+      deductMethod: gt-threshold
+      thresholdMm2: 250000
+      twoSided: false
+      reveals: false
+
+  - id: OPENINGS.WALLING.INT
+    sourceRef: BESMM4 (lower deduction threshold for internal masonry openings)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: internal
+      deductMethod: gt-threshold
+      thresholdMm2: 250000
+      twoSided: true
+      reveals: false
+
+  - id: OPENINGS.PLASTER
+    sourceRef: BESMM4 (lower deduction threshold for plaster openings)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: all
+      deductMethod: gt-threshold
+      thresholdMm2: 250000
+      twoSided: true
+      reveals: false
+      frameAllowanceMm: 0
+
+  - id: LINTEL.ENUMERATED
+    sourceRef: BESMM4 (lower threshold for lintel enumeration)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      enumerated: true
+      openingScope: all
+      deductMethod: gt-threshold
+      thresholdMm2: 250000
+
+items: []
