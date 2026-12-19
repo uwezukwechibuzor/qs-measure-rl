@@ -87,9 +87,21 @@ export interface AreaModel {
 }
 
 // ── CostPlanInput ─────────────────────────────────────────────────────────────
-// Elemental cost plan input (Prompt 7).
+// Elemental cost plan input for NRM1-style cost planning.
+// All monetary values are integer minor currency units (pence).
+
+export interface CostPlanElement {
+  code: string;        // NRM1 element code, e.g. "2.5"
+  quantity: string;    // decimal string (from dimension-sheet), e.g. "123.45"
+  unit: Unit;
+  ratePence: bigint;   // rate in integer minor currency units per unit
+  notes?: string;
+}
+
 export interface CostPlanInput {
   kind: 'costplan';
+  gifaMm2: bigint;              // Gross Internal Floor Area in integer mm²
+  elements: CostPlanElement[];
 }
 
 // ── Public API ────────────────────────────────────────────────────────────────

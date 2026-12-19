@@ -36,6 +36,18 @@ export const DerivedFromSchema = z.object({
   edition: z.string().min(1),
 });
 
+export const OncostSchema = z.object({
+  id: z.string().min(1),
+  sourceRef: z.string().min(1),
+  order: z.number().int().min(1),
+  basisPoints: z.number().int().min(0).max(100000),
+  appliesTo: z.array(z.string().min(1)),
+  status: RuleStatusSchema,
+  validatedBy: z.string().nullable(),
+  validatedOn: z.string().nullable(),
+});
+export type Oncost = z.infer<typeof OncostSchema>;
+
 export const RulesetSchema = z.object({
   id: z.string().regex(/^qsrl-[a-z0-9]+$/, 'id must match qsrl-<name>'),
   version: z.string().regex(/^\d+\.\d+$/, 'version must be X.Y'),
@@ -46,5 +58,6 @@ export const RulesetSchema = z.object({
   rounding: RoundingSchema,
   rules: z.array(RuleSchema),
   items: z.array(ItemSchema),
+  oncosts: z.array(OncostSchema).optional().default([]),
 });
 export type Ruleset = z.infer<typeof RulesetSchema>;

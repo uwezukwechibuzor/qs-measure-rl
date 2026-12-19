@@ -43,6 +43,14 @@ the relevant standard. A rule may only be marked `validated` in its YAML after a
 | qsrl-ipms | IPMS3.EXCL.STRUCTURAL | IPMS Section 4.1 | subtractTags=[structural-wall,stair-core,lift-shaft] | NEEDS EXPERT | — | — | pending | IPMS 3 retains isolated columns (CMP NIA deducts them) |
 | qsrl-ipms | IPMS3.EXCL.SERVICE | IPMS Section 4.2 | subtractTags=[plant-room,toilet-block] | NEEDS EXPERT | — | — | pending | Service area exclusions from IPMS 3 |
 | qsrl-ipms | IPMS3.EXCL.COMMON | IPMS Section 4.3 | subtractTags=[corridor,entrance-hall] | NEEDS EXPERT | — | — | pending | Common area exclusions from IPMS 3 |
+| qsrl-nrm1 | COST.PER.GIFA | NRM1 Section 1.3 | denominator=gifa | NEEDS EXPERT | — | — | pending | Cost/m² uses GIFA not GIA; confirm definition |
+| qsrl-nrm1 | ROUNDING.HALF.UP.PENCE | NRM1 Section 1.4 | mode=half-up, scope=per-oncost | NEEDS EXPERT | — | — | pending | Each element and oncost rounded before next line |
+| qsrl-nrm1 | PRELIMS | NRM1 Section 2.2.1 | basisPoints=1250, appliesTo=[WORKS.SUBTOTAL] | NEEDS EXPERT | — | — | pending | Confirm 12.5% and that base is building works subtotal only |
+| qsrl-nrm1 | OHP | NRM1 Section 2.2.2 | basisPoints=600, appliesTo=[WORKS.SUBTOTAL,PRELIMS] | NEEDS EXPERT | — | — | pending | OHP base includes prelims (not subtotal alone) |
+| qsrl-nrm1 | FEES | NRM1 Section 2.3 | basisPoints=1250, appliesTo=[WORKS.SUBTOTAL,PRELIMS,OHP] | NEEDS EXPERT | — | — | pending | Confirm 12.5% and base = WORKS.COST |
+| qsrl-nrm1 | OTHER.DEV | NRM1 Section 2.4 | basisPoints=200, appliesTo=[WORKS.SUBTOTAL,PRELIMS,OHP] | NEEDS EXPERT | — | — | pending | Confirm 2% and base = WORKS.COST |
+| qsrl-nrm1 | RISK | NRM1 Section 2.5 | basisPoints=750, appliesTo=[...+FEES+OTHER.DEV] | NEEDS EXPERT | — | — | pending | RISK after fees; base = BASE.COST = WORKS.COST + FEES + OTHER.DEV |
+| qsrl-nrm1 | INFLATION | NRM1 Section 2.6 | basisPoints=300, appliesTo=[...+RISK] | NEEDS EXPERT | — | — | pending | Inflation after risk; base = COST.EX.INFLATION |
 
 ---
 
@@ -71,6 +79,8 @@ ruleset can enter release grading.
 | qsrl-cmp | multifloor-core.json | NEEDS EXPERT | — | — | pending | Multi-floor aggregation and element subtraction |
 | qsrl-ipms | simple-office.json | NEEDS EXPERT | — | — | pending | IPMS1/2/3; covered-terrace; 1800 headroom |
 | qsrl-ipms | multifloor-core.json | NEEDS EXPERT | — | — | pending | Multi-floor IPMS; covered-terrace on floor 3 only |
+| qsrl-nrm1 | simple-costplan.json | NEEDS EXPERT | — | — | pending | 3-element plan; all 6 oncosts in order |
+| qsrl-nrm1 | full-elemental.json | NEEDS EXPERT | — | — | pending | 7-element plan; OHP-base and RISK-base traps exercised |
 
 ---
 
@@ -97,3 +107,9 @@ ruleset can enter release grading.
   review against the IPMS 2016 standard. Key divergences from qsrl-cmp to confirm: 1.8 m
   vs 1.5 m headroom threshold; covered-terrace inclusion in IPMS 2 and 3; retention of
   isolated structural columns in IPMS 3 (not excluded, unlike CMP NIA).
+- **qsrl-nrm1** (8 rules / 6 oncosts): All entries are `draft`. A practising RICS-registered
+  cost manager or QS should review against NRM1 2nd edition (2012) before any entry is
+  promoted to `validated`. Key items to confirm: OHP base = works subtotal + prelims (not
+  subtotal alone); RISK applies after fees (not before); GIFA not GIA as the cost/m²
+  denominator; and each oncost is rounded to the nearest whole pence before the next line
+  is computed.

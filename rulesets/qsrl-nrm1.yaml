@@ -1,0 +1,247 @@
+id: qsrl-nrm1
+version: "1.0"
+title: QSRL rules derived from RICS NRM1 (Order of Cost Estimating and Cost Planning, 2nd edition 2012)
+family: costplan
+derivedFrom:
+  standard: NRM1
+  publisher: RICS
+  edition: "2nd edition 2012"
+rounding:
+  mode: 2dp-half-up
+  minimumOneUnit: false
+  scope: per-item
+
+# All rules and oncost percentages are draft hypotheses.
+# A qualified RICS-registered QS must review before any entry is marked validated.
+#
+# Key divergence traps for RL agents:
+#   • OHP base = WORKS.SUBTOTAL + PRELIMS (not WORKS.SUBTOTAL alone)
+#   • RISK base = WORKS.SUBTOTAL + PRELIMS + OHP + FEES + OTHER.DEV (after fees)
+#   • INFLATION base = same as RISK base + RISK
+#   • cost/m² denominator is GIFA (not GIA — includes covered areas)
+#   • rounding is applied per-oncost, not only on the final total
+
+rules:
+  # ── GIFA denominator ──────────────────────────────────────────────────────
+  # NRM1 cost per m² always uses Gross Internal Floor Area (GIFA).
+  # Using GIA (Gross Internal Area, which may exclude covered terraces etc.)
+  # is a common RL trap.
+  - id: COST.PER.GIFA
+    sourceRef: NRM1 Section 1.3
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      denominator: gifa
+
+  # ── Rounding ──────────────────────────────────────────────────────────────
+  # Each element total and each oncost is rounded to the nearest whole minor
+  # currency unit (pence) half-up before the next line is computed.
+  - id: ROUNDING.HALF.UP.PENCE
+    sourceRef: NRM1 Section 1.4
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      mode: half-up
+      scope: per-oncost
+
+items:
+  # ── Group 0: Facilitating works ───────────────────────────────────────────
+  - code: "0.1"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 0, element 0.1)
+    rules: []
+
+  # ── Group 1: Substructure ─────────────────────────────────────────────────
+  - code: "1.1"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 1, element 1.1)
+    rules: []
+
+  # ── Group 2: Superstructure ───────────────────────────────────────────────
+  - code: "2.1"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 2, element 2.1 — Frame)
+    rules: []
+  - code: "2.2"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 2, element 2.2 — Upper floors)
+    rules: []
+  - code: "2.3"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 2, element 2.3 — Roof)
+    rules: []
+  - code: "2.4"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 2, element 2.4 — Stairs and ramps)
+    rules: []
+  - code: "2.5"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 2, element 2.5 — External walls)
+    rules: []
+  - code: "2.6"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 2, element 2.6 — Windows and external doors)
+    rules: []
+  - code: "2.7"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 2, element 2.7 — Internal walls and partitions)
+    rules: []
+  - code: "2.8"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 2, element 2.8 — Internal doors)
+    rules: []
+
+  # ── Group 3: Internal finishes ────────────────────────────────────────────
+  - code: "3.1"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 3, element 3.1 — Wall finishes)
+    rules: []
+  - code: "3.2"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 3, element 3.2 — Floor finishes)
+    rules: []
+  - code: "3.3"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 3, element 3.3 — Ceiling finishes)
+    rules: []
+
+  # ── Group 4: Fittings, furnishings and equipment ──────────────────────────
+  - code: "4.1"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 4, element 4.1)
+    rules: []
+
+  # ── Group 5: Services (selected) ─────────────────────────────────────────
+  - code: "5.1"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 5, element 5.1 — Sanitary installations)
+    rules: []
+  - code: "5.4"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 5, element 5.4 — Water installations)
+    rules: []
+  - code: "5.8"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 5, element 5.8 — Electrical installations)
+    rules: []
+  - code: "5.11"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 5, element 5.11 — Fire and lightning protection)
+    rules: []
+  - code: "5.12"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 5, element 5.12 — Communication, security and control)
+    rules: []
+  - code: "5.13"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 5, element 5.13 — Specialist installations)
+    rules: []
+  - code: "5.14"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 5, element 5.14 — Builders work in connection with services)
+    rules: []
+
+  # ── Group 8: External works ───────────────────────────────────────────────
+  - code: "8.1"
+    unit: sum
+    sourceRef: NRM1 Section 2.1 (Group 8, element 8.1)
+    rules: []
+
+oncosts:
+  # Order 1: Main contractor's preliminaries
+  # Applied to building works subtotal.
+  # Typical range: 10–15%. Draft value: 12.5%.
+  # Trap: some agents apply prelims to individual element totals rather than the works subtotal.
+  - id: PRELIMS
+    sourceRef: NRM1 Section 2.2.1
+    order: 1
+    basisPoints: 1250
+    appliesTo:
+      - WORKS.SUBTOTAL
+    status: draft
+    validatedBy: null
+    validatedOn: null
+
+  # Order 2: Main contractor's overheads and profit
+  # Applied to (works subtotal + prelims), i.e. the total contractor turnover.
+  # Trap: agents applying to WORKS.SUBTOTAL alone miss the prelims in the base.
+  # Typical range: 5–10%. Draft value: 6%.
+  - id: OHP
+    sourceRef: NRM1 Section 2.2.2
+    order: 2
+    basisPoints: 600
+    appliesTo:
+      - WORKS.SUBTOTAL
+      - PRELIMS
+    status: draft
+    validatedBy: null
+    validatedOn: null
+
+  # Order 3: Project/design team fees
+  # Applied to WORKS.COST (= subtotal + prelims + OHP).
+  # Typical range: 10–15%. Draft value: 12.5%.
+  - id: FEES
+    sourceRef: NRM1 Section 2.3
+    order: 3
+    basisPoints: 1250
+    appliesTo:
+      - WORKS.SUBTOTAL
+      - PRELIMS
+      - OHP
+    status: draft
+    validatedBy: null
+    validatedOn: null
+
+  # Order 4: Other development/project costs
+  # Applied to WORKS.COST.
+  # Typical range: 1–3%. Draft value: 2%.
+  - id: OTHER.DEV
+    sourceRef: NRM1 Section 2.4
+    order: 4
+    basisPoints: 200
+    appliesTo:
+      - WORKS.SUBTOTAL
+      - PRELIMS
+      - OHP
+    status: draft
+    validatedBy: null
+    validatedOn: null
+
+  # Order 5: Risk allowances
+  # Applied to BASE.COST (= WORKS.COST + FEES + OTHER.DEV).
+  # Trap: agents applying to WORKS.COST (before fees) understate risk.
+  # Typical range: 5–15%. Draft value: 7.5%.
+  - id: RISK
+    sourceRef: NRM1 Section 2.5
+    order: 5
+    basisPoints: 750
+    appliesTo:
+      - WORKS.SUBTOTAL
+      - PRELIMS
+      - OHP
+      - FEES
+      - OTHER.DEV
+    status: draft
+    validatedBy: null
+    validatedOn: null
+
+  # Order 6: Inflation allowance
+  # Applied to cost limit excluding inflation (= BASE.COST + RISK).
+  # Trap: agents applying to BASE.COST (before risk) or to WORKS.COST understate inflation.
+  # Typical range: 2–5%. Draft value: 3%.
+  - id: INFLATION
+    sourceRef: NRM1 Section 2.6
+    order: 6
+    basisPoints: 300
+    appliesTo:
+      - WORKS.SUBTOTAL
+      - PRELIMS
+      - OHP
+      - FEES
+      - OTHER.DEV
+      - RISK
+    status: draft
+    validatedBy: null
+    validatedOn: null

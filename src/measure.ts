@@ -2,6 +2,7 @@ import type { MeasureRequest, MeasureResult } from './types.js';
 import { MeasureError } from './errors.js';
 import { measureBoq } from './families/boq/index.js';
 import { measureArea } from './families/area/index.js';
+import { measureCostPlan } from './families/costplan/index.js';
 
 export function measure(req: MeasureRequest): MeasureResult {
   if (req.family === 'boq') {
@@ -9,6 +10,9 @@ export function measure(req: MeasureRequest): MeasureResult {
   }
   if (req.family === 'area') {
     return measureArea(req);
+  }
+  if (req.family === 'costplan') {
+    return measureCostPlan(req);
   }
   throw new MeasureError('UNSUPPORTED_FEATURE', `Family '${req.family}' is not yet implemented`);
 }

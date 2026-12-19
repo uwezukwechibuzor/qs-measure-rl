@@ -1,0 +1,100 @@
+{
+  "name": "simple-costplan",
+  "family": "costplan",
+  "model": {
+    "kind": "costplan",
+    "gifaMm2": 180000000,
+    "elements": [
+      {
+        "code": "1.1",
+        "quantity": "200.00",
+        "unit": "m2",
+        "ratePence": 15000
+      },
+      {
+        "code": "2.5",
+        "quantity": "350.00",
+        "unit": "m2",
+        "ratePence": 8000
+      },
+      {
+        "code": "3.2",
+        "quantity": "180.00",
+        "unit": "m2",
+        "ratePence": 5000
+      }
+    ]
+  },
+  "expected": {
+    "qsrl-nrm1": {
+      "1.1": {
+        "unit": "sum",
+        "quantity": "3000000",
+        "sourceRef": "NRM1 Section 2.1 (Group 1, element 1.1)"
+      },
+      "2.5": {
+        "unit": "sum",
+        "quantity": "2800000",
+        "sourceRef": "NRM1 Section 2.1 (Group 2, element 2.5 — External walls)"
+      },
+      "3.2": {
+        "unit": "sum",
+        "quantity": "900000",
+        "sourceRef": "NRM1 Section 2.1 (Group 3, element 3.2 — Floor finishes)"
+      },
+      "WORKS.SUBTOTAL": {
+        "unit": "sum",
+        "quantity": "6700000",
+        "sourceRef": "NRM1 Section 2.1"
+      },
+      "PRELIMS": {
+        "unit": "sum",
+        "quantity": "837500",
+        "sourceRef": "NRM1 Section 2.2.1"
+      },
+      "OHP": {
+        "unit": "sum",
+        "quantity": "452250",
+        "sourceRef": "NRM1 Section 2.2.2"
+      },
+      "FEES": {
+        "unit": "sum",
+        "quantity": "998719",
+        "sourceRef": "NRM1 Section 2.3"
+      },
+      "OTHER.DEV": {
+        "unit": "sum",
+        "quantity": "159795",
+        "sourceRef": "NRM1 Section 2.4"
+      },
+      "RISK": {
+        "unit": "sum",
+        "quantity": "686120",
+        "sourceRef": "NRM1 Section 2.5"
+      },
+      "INFLATION": {
+        "unit": "sum",
+        "quantity": "295032",
+        "sourceRef": "NRM1 Section 2.6"
+      },
+      "COST.EX.INFLATION": {
+        "unit": "sum",
+        "quantity": "9834384",
+        "sourceRef": "NRM1 Section 2.6"
+      },
+      "COST.TOTAL": {
+        "unit": "sum",
+        "quantity": "10129416",
+        "sourceRef": "NRM1 Section 2.7"
+      },
+      "COST.PER.M2": {
+        "unit": "sum",
+        "quantity": "56275",
+        "sourceRef": "NRM1 Section 1.3"
+      }
+    }
+  },
+  "measuredBy": "hand calculation — dimension sheet in this file",
+  "checkedBy": null,
+  "provisional": true
+}
