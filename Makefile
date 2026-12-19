@@ -1,4 +1,4 @@
-.PHONY: help verify rulesets cases grade docker-test docker-grade new-ruleset clean
+.PHONY: help verify rulesets cases grade package-task analyze docker-test docker-grade new-ruleset clean
 
 SHELL := bash
 
@@ -25,6 +25,16 @@ cases: ## Generate JSON cases from TypeScript specs
 ## Grade the reference implementation in dev mode (default: src/measure.ts)
 grade: ## Grade reference; set SUBMISSION to override
 	tsx scripts/grade.ts --mode dev --out reward.json $(if $(SUBMISSION),--submission $(SUBMISSION),)
+
+## Validate task/ package (run --fix to regenerate)
+package-task: ## Validate task/ package integrity
+	tsx scripts/package-task.ts
+
+## Cross-standard confusion analysis on reward.json
+analyze: ## Analyse ruleset confusion; REWARD=reward.json SUBMISSION=src/measure.ts
+	tsx scripts/analyze-confusion.ts \
+	  --reward $(or $(REWARD),reward.json) \
+	  $(if $(SUBMISSION),--submission $(SUBMISSION),)
 
 ## Build and run the Docker verifier (proves green path)
 docker-test: ## docker compose up --build verifier

@@ -143,7 +143,7 @@ const rawText = data.content.find(b => b.type === 'text')?.text ?? '';
 
 // Extract TypeScript code block
 const codeMatch = /```(?:typescript|ts)?\n([\s\S]*?)```/.exec(rawText);
-const code = codeMatch ? codeMatch[1] : rawText;
+const code: string = codeMatch?.[1] ?? rawText;
 
 if (!code.trim()) {
   console.error('No code found in response');

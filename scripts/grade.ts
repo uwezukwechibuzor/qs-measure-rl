@@ -220,8 +220,13 @@ for (const c of cases) {
   for (const [ruleset, expectedItems] of Object.entries(c.expected)) {
     let actualItems: Record<string, ItemResult> = {};
     try {
-      const result = measureFn({ family: c.family, ruleset, model: c.model }) as { items: Record<string, ItemResult> };
-      actualItems = result.items;
+      const raw = measureFn({ family: c.family, ruleset, model: c.model });
+      if (raw !== null && typeof raw === 'object' && 'items' in raw &&
+          raw.items !== null && typeof raw.items === 'object') {
+        actualItems = raw.items as Record<string, ItemResult>;
+      } else {
+        console.warn(`  BAD RETURN ${c.name}/${ruleset}: measure() must return { items: {...} }`);
+      }
     } catch (err) {
       console.warn(`  THREW ${c.name}/${ruleset}: ${err instanceof Error ? err.message : String(err)}`);
     }

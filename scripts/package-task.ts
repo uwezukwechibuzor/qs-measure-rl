@@ -16,6 +16,8 @@ import {
   readdirSync,
   statSync,
   copyFileSync,
+  readFileSync,
+  writeFileSync,
   existsSync,
   mkdirSync,
 } from 'node:fs';
@@ -65,6 +67,21 @@ const ALLOWED_EXAMPLES = new Set([
 ]);
 
 const EXAMPLES_DIR = join(TASK_DIR, 'examples');
+
+// ── 1b. No internal metadata in task/examples/ ───────────────────────────────
+// (--fix regenerates these files with metadata stripped; skip check in that mode)
+if (!fix) {
+  const INTERNAL_METADATA = ['provisional', 'measuredBy', 'checkedBy'];
+  for (const f of allFiles(EXAMPLES_DIR)) {
+    if (!f.endsWith('.json')) continue;
+    const raw = JSON.parse(readFileSync(f, 'utf-8')) as Record<string, unknown>;
+    for (const key of INTERNAL_METADATA) {
+      if (key in raw) {
+        errors.push(`task/${relative(TASK_DIR, f)} contains internal field '${key}' — run --fix to strip it`);
+      }
+    }
+  }
+}
 for (const f of allFiles(EXAMPLES_DIR)) {
   const rel = relative(EXAMPLES_DIR, f);
   if (!ALLOWED_EXAMPLES.has(rel)) {
@@ -135,14 +152,20 @@ if (fix) {
     copyFileSync(join(docsDir, f), join(rulesetsTaskDir, f));
   }
 
-  // Sync allowed example cases
+  // Sync allowed example cases — strip internal metadata before writing.
+  // Agents must not see provisional/measuredBy/checkedBy fields.
+  const INTERNAL_KEYS = new Set(['provisional', 'measuredBy', 'checkedBy']);
   for (const rel of ALLOWED_EXAMPLES) {
     const src = join(CASES_DIR, rel);
     const dst = join(EXAMPLES_DIR, rel);
     if (existsSync(src)) {
       mkdirSync(dirname(dst), { recursive: true });
-      copyFileSync(src, dst);
-      console.log(`  copied examples/${rel}`);
+      const raw = JSON.parse(readFileSync(src, 'utf-8')) as Record<string, unknown>;
+      const clean = Object.fromEntries(
+        Object.entries(raw).filter(([k]) => !INTERNAL_KEYS.has(k)),
+      );
+      writeFileSync(dst, JSON.stringify(clean, null, 2) + '\n');
+      console.log(`  wrote examples/${rel} (stripped metadata)`);
     }
   }
   console.log('task/ package refreshed');

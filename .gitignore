@@ -7,3 +7,6 @@ dist/
 npm-debug.log*
 reward.json
 /tmp/
+# baseline results contain model-generated code — not committed
+# (may contain content derived from published standards; evaluate via Docker grader)
+baselines/results/
