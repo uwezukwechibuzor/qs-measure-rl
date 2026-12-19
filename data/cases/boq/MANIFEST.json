@@ -1,4 +1,5 @@
 {
+  "cross-standard.json": "sha256:e3cbea0fb4468086a7a0d01660a2acace197e7dd8283a5245508034e6334f4b3",
   "single-room-box.json": "sha256:41d035e3b66946e966b4c5fcb5d9a29dd8d6274cda4a8dfc6cef370a8f4e6bde",
   "two-room-bungalow.json": "sha256:e62083aab01d70cd9c593766cadd1c26d2bc2a6a391707dcc681a2cd0e47b86f"
 }

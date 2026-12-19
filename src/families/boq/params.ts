@@ -12,6 +12,8 @@ export interface BoqParams {
   enumerated?: boolean;
   measurementBasis?: 'net-floor-area' | 'volume';
   deductDoors?: boolean;
+  // SMM7-style lintels: measured in m (clear span + 2 × bearing), not enumerated
+  lintelBearingMm?: number;
 }
 
 export function mergeParams(

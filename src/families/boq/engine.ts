@@ -60,6 +60,9 @@ function computeItemRaw(item: Item, params: BoqParams, model: BuildingModel): bi
     return computeFoundationVolume(params, model);
   }
   if (item.unit === 'm') {
+    if (params.lintelBearingMm !== undefined) {
+      return computeLintelsM(params, model);
+    }
     return computeLinear(params, model);
   }
   if (item.unit === 'm2') {
@@ -134,6 +137,21 @@ function computeOpeningDeductions(params: BoqParams, model: BuildingModel): bigi
     total += area * mult;
   }
   return total;
+}
+
+// ── Lintel by length (m) ─────────────────────────────────────────────────────
+
+function computeLintelsM(params: BoqParams, model: BuildingModel): bigint {
+  const threshold = thresholdBigInt(params);
+  const bearing = typeof params.lintelBearingMm === 'number' ? BigInt(params.lintelBearingMm) : 0n;
+  let totalMm = 0n;
+  for (const opening of model.openings) {
+    if (!openingMatchesScope(opening, params.openingScope, model)) continue;
+    const area = opening.widthMm * opening.heightMm;
+    if (!shouldDeduct(area, params.deductMethod, threshold)) continue;
+    totalMm += opening.widthMm + 2n * bearing;
+  }
+  return totalMm;
 }
 
 // ── Linear items (m) ──────────────────────────────────────────────────────────

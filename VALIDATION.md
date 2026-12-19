@@ -21,6 +21,14 @@ the relevant standard. A rule may only be marked `validated` in its YAML after a
 | qsrl-nrm2 | SCREED.NET | NRM2 §29 | measurementBasis=net-floor-area | NEEDS EXPERT | — | — | pending | Floor screed measured as net room area |
 | qsrl-nrm2 | SKIRTING.DEDUCT_DOORS | NRM2 §29 | deductDoors=true | NEEDS EXPERT | — | — | pending | Skirting deducted at doorways (each face) |
 | qsrl-nrm2 | FOUNDATION.CENTRELINE.VOL | NRM2 §1 | measurementBasis=volume, girthMethod=centre-line | NEEDS EXPERT | — | — | pending | Foundation volume = centreline girth × depth × width |
+| qsrl-smm7 | LINTEL.BEARING | SMM7 F31.1 | lintelBearingMm=150, deduct gt-threshold 0.5m², all openings | NEEDS EXPERT | — | — | pending | Confirm bearing = 150mm per end and threshold |
+| qsrl-smm7 | ROOMS.PERIMETER | SMM7 M60 | girthMethod=room-perimeters | NEEDS EXPERT | — | — | pending | SMM7 finishes measured in rooms |
+| qsrl-smm7 | OPENINGS.PLASTER | SMM7 M60 | deduct gt-threshold 0.5m², two-sided, reveals=true | NEEDS EXPERT | — | — | pending | Confirm SMM7 plaster deduction rules |
+| qsrl-smm7 | FOUNDATION.CENTRELINE.VOL | SMM7 D20 | measurementBasis=volume, girthMethod=centre-line | NEEDS EXPERT | — | — | pending | SMM7 trench and foundation volume |
+| qsrl-besmm4 | OPENINGS.WALLING | BESMM4 | thresholdMm2=250000 | NEEDS EXPERT | — | — | pending | Confirm 0.25m² threshold vs NRM2 0.5m² |
+| qsrl-besmm4 | OPENINGS.WALLING.INT | BESMM4 | thresholdMm2=250000 | NEEDS EXPERT | — | — | pending | Confirm internal wall threshold |
+| qsrl-besmm4 | OPENINGS.PLASTER | BESMM4 | thresholdMm2=250000 | NEEDS EXPERT | — | — | pending | Confirm plaster threshold |
+| qsrl-besmm4 | LINTEL.ENUMERATED | BESMM4 | thresholdMm2=250000 | NEEDS EXPERT | — | — | pending | Confirm lintel threshold |
 
 ---
 
@@ -33,6 +41,9 @@ ruleset can enter release grading.
 |---------|-------------|---------|---------------|------|--------|-------|
 | qsrl-nrm2 | single-room-box.json | NEEDS EXPERT | — | — | pending | — |
 | qsrl-nrm2 | two-room-bungalow.json | NEEDS EXPERT | — | — | pending | — |
+| qsrl-nrm2 | cross-standard.json | NEEDS EXPERT | — | — | pending | — |
+| qsrl-smm7 | cross-standard.json | NEEDS EXPERT | — | — | pending | — |
+| qsrl-besmm4 | cross-standard.json | NEEDS EXPERT | — | — | pending | — |
 
 ---
 

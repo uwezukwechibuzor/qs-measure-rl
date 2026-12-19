@@ -11,7 +11,9 @@
     "test:watch": "vitest",
     "rulesets": "tsx scripts/render-rulesets.ts",
     "rulesets:check": "tsx scripts/render-rulesets.ts --check",
-    "verify": "tsc --noEmit && eslint . && tsx scripts/render-rulesets.ts --check && vitest run"
+    "divergence": "tsx scripts/diff-rulesets.ts",
+    "divergence:check": "tsx scripts/diff-rulesets.ts --check",
+    "verify": "tsc --noEmit && eslint . && tsx scripts/render-rulesets.ts --check && tsx scripts/diff-rulesets.ts --check && vitest run"
   },
   "dependencies": {
     "yaml": "^2.6.1",
