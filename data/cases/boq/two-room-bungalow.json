@@ -1,7 +1,6 @@
 {
   "name": "two-room-bungalow",
   "family": "boq",
-  "ruleset": "qsrl-nrm2",
   "model": {
     "kind": "building",
     "storeyHeightMm": 2400,
@@ -129,7 +128,7 @@
     },
     "PLASTER.INT": {
       "unit": "m2",
-      "quantity": "53.28",
+      "quantity": "55.36",
       "sourceRef": "NRM2 Section 29"
     },
     "LINTEL": {
@@ -157,5 +156,8 @@
       "quantity": "6.77",
       "sourceRef": "NRM2 Section 1"
     }
-  }
+  },
+  "measuredBy": "hand measurement — dimension sheets in this file",
+  "checkedBy": null,
+  "provisional": true
 }

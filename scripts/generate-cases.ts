@@ -1,6 +1,8 @@
 #!/usr/bin/env tsx
 // Generate data/cases/**/*.json from data/specs/**/*.case.ts
 // BigInt values in specs → JSON numbers (all values fit in JS safe integer range).
+// Skips spec files that do not export `expected` (e.g. adversarial-invalid).
+// Writes meta fields (measuredBy, checkedBy, provisional) from spec `meta` export.
 // Run: tsx scripts/generate-cases.ts
 import { createHash } from 'node:crypto';
 import { writeFileSync, mkdirSync, readdirSync } from 'node:fs';
@@ -31,15 +33,29 @@ for (const family of families) {
   for (const specFile of specFiles) {
     const caseName = basename(specFile, '.case.ts');
     const specPath = join(specsFamily, specFile);
-    const mod = await import(specPath) as { model: unknown; expected: unknown };
+    const mod = await import(specPath) as {
+      model?: unknown;
+      expected?: unknown;
+      meta?: { measuredBy: string; checkedBy: string | null; provisional: boolean };
+    };
 
-    const caseData = {
+    if (mod.expected === undefined) {
+      console.log(`  skip   ${caseName} (no expected export)`);
+      continue;
+    }
+
+    const caseData: Record<string, unknown> = {
       name: caseName,
       family,
-      ruleset: `qsrl-${family === 'boq' ? 'nrm2' : family}`,
       model: mod.model,
       expected: mod.expected,
     };
+
+    if (mod.meta !== undefined) {
+      caseData['measuredBy']  = mod.meta.measuredBy;
+      caseData['checkedBy']   = mod.meta.checkedBy;
+      caseData['provisional'] = mod.meta.provisional;
+    }
 
     const json = JSON.stringify(caseData, bigIntToNumber, 2) + '\n';
     const outFile = join(casesFamily, `${caseName}.json`);
@@ -47,10 +63,10 @@ for (const family of families) {
 
     const hash = createHash('sha256').update(json).digest('hex');
     manifest[`${caseName}.json`] = `sha256:${hash}`;
-    console.log(`  wrote ${caseName}.json  sha256:${hash.slice(0, 12)}…`);
+    console.log(`  wrote  ${caseName}.json  sha256:${hash.slice(0, 12)}…`);
   }
 
   const manifestPath = join(casesFamily, 'MANIFEST.json');
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf-8');
-  console.log(`  wrote MANIFEST.json (${Object.keys(manifest).length} entries)`);
+  console.log(`  wrote  MANIFEST.json (${Object.keys(manifest).length} entries)`);
 }

@@ -1,7 +1,6 @@
 {
   "name": "cross-standard",
   "family": "boq",
-  "ruleset": "qsrl-nrm2",
   "model": {
     "kind": "building",
     "storeyHeightMm": 2400,
@@ -98,7 +97,7 @@
       },
       "PLASTER.INT": {
         "unit": "m2",
-        "quantity": "38.75",
+        "quantity": "41.36",
         "sourceRef": "NRM2 Section 29"
       },
       "LINTEL": {
@@ -145,7 +144,7 @@
       },
       "PLASTER.INT": {
         "unit": "m2",
-        "quantity": "38.75",
+        "quantity": "41.36",
         "sourceRef": "SMM7 M60.1"
       },
       "LINTEL": {
@@ -192,7 +191,7 @@
       },
       "PLASTER.INT": {
         "unit": "m2",
-        "quantity": "38.40",
+        "quantity": "41.52",
         "sourceRef": "NRM2 Section 29"
       },
       "LINTEL": {
@@ -221,5 +220,8 @@
         "sourceRef": "NRM2 Section 1"
       }
     }
-  }
+  },
+  "measuredBy": "hand measurement — dimension sheets in this file",
+  "checkedBy": null,
+  "provisional": true
 }

@@ -1,7 +1,6 @@
 {
   "name": "single-room-box",
   "family": "boq",
-  "ruleset": "qsrl-nrm2",
   "model": {
     "kind": "building",
     "storeyHeightMm": 2400,
@@ -81,7 +80,7 @@
     },
     "PLASTER.INT": {
       "unit": "m2",
-      "quantity": "40.08",
+      "quantity": "41.34",
       "sourceRef": "NRM2 Section 29"
     },
     "LINTEL": {
@@ -109,5 +108,8 @@
       "quantity": "6.77",
       "sourceRef": "NRM2 Section 1"
     }
-  }
+  },
+  "measuredBy": "hand measurement — dimension sheets in this file",
+  "checkedBy": null,
+  "provisional": true
 }

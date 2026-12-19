@@ -1,0 +1,359 @@
+{
+  "name": "adversarial-full-house",
+  "family": "boq",
+  "model": {
+    "kind": "building",
+    "storeyHeightMm": 2400,
+    "externalOutline": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 8000,
+        "y": 0
+      },
+      {
+        "x": 8000,
+        "y": 5000
+      },
+      {
+        "x": 0,
+        "y": 5000
+      }
+    ],
+    "externalWallThicknessMm": 300,
+    "internalWalls": [
+      {
+        "id": "wall-ns",
+        "thicknessMm": 100,
+        "rooms": [
+          "room-sw",
+          "room-se"
+        ],
+        "segment": {
+          "startMm": {
+            "x": 4000,
+            "y": 300
+          },
+          "endMm": {
+            "x": 4000,
+            "y": 4700
+          }
+        }
+      },
+      {
+        "id": "wall-ew",
+        "thicknessMm": 100,
+        "rooms": [
+          "room-sw",
+          "room-nw"
+        ],
+        "segment": {
+          "startMm": {
+            "x": 300,
+            "y": 2500
+          },
+          "endMm": {
+            "x": 7700,
+            "y": 2500
+          }
+        }
+      }
+    ],
+    "openings": [
+      {
+        "id": "w1",
+        "hostWallId": "ext-0",
+        "type": "window",
+        "widthMm": 1200,
+        "heightMm": 1200,
+        "distanceFromStartMm": 1500
+      },
+      {
+        "id": "w2",
+        "hostWallId": "ext-0",
+        "type": "window",
+        "widthMm": 1200,
+        "heightMm": 1200,
+        "distanceFromStartMm": 5000
+      },
+      {
+        "id": "w3",
+        "hostWallId": "ext-1",
+        "type": "window",
+        "widthMm": 1500,
+        "heightMm": 1500,
+        "distanceFromStartMm": 1800
+      },
+      {
+        "id": "d1",
+        "hostWallId": "ext-3",
+        "type": "door",
+        "widthMm": 1000,
+        "heightMm": 2100,
+        "distanceFromStartMm": 1500
+      },
+      {
+        "id": "sm1",
+        "hostWallId": "ext-2",
+        "type": "window",
+        "widthMm": 1000,
+        "heightMm": 260,
+        "distanceFromStartMm": 2500
+      },
+      {
+        "id": "d2",
+        "hostWallId": "wall-ns",
+        "type": "door",
+        "widthMm": 900,
+        "heightMm": 2100,
+        "distanceFromStartMm": 1200
+      },
+      {
+        "id": "d3",
+        "hostWallId": "wall-ew",
+        "type": "door",
+        "widthMm": 900,
+        "heightMm": 2100,
+        "distanceFromStartMm": 2000
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-sw",
+        "outline": [
+          {
+            "x": 300,
+            "y": 300
+          },
+          {
+            "x": 3950,
+            "y": 300
+          },
+          {
+            "x": 3950,
+            "y": 2450
+          },
+          {
+            "x": 300,
+            "y": 2450
+          }
+        ]
+      },
+      {
+        "id": "room-se",
+        "outline": [
+          {
+            "x": 4050,
+            "y": 300
+          },
+          {
+            "x": 7700,
+            "y": 300
+          },
+          {
+            "x": 7700,
+            "y": 2450
+          },
+          {
+            "x": 4050,
+            "y": 2450
+          }
+        ]
+      },
+      {
+        "id": "room-nw",
+        "outline": [
+          {
+            "x": 300,
+            "y": 2550
+          },
+          {
+            "x": 3950,
+            "y": 2550
+          },
+          {
+            "x": 3950,
+            "y": 4700
+          },
+          {
+            "x": 300,
+            "y": 4700
+          }
+        ]
+      },
+      {
+        "id": "room-ne",
+        "outline": [
+          {
+            "x": 4050,
+            "y": 2550
+          },
+          {
+            "x": 7700,
+            "y": 2550
+          },
+          {
+            "x": 7700,
+            "y": 4700
+          },
+          {
+            "x": 4050,
+            "y": 4700
+          }
+        ]
+      }
+    ],
+    "foundation": {
+      "depthMm": 600,
+      "widthMm": 600
+    }
+  },
+  "expected": {
+    "qsrl-nrm2": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "52.29",
+        "sourceRef": "NRM2 Section 11.1"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "49.08",
+        "sourceRef": "NRM2 Section 11.1"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "55.17",
+        "sourceRef": "NRM2 Section 11.2"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "103.68",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "LINTEL": {
+        "unit": "nr",
+        "quantity": "6",
+        "sourceRef": "NRM2 Section 11.1"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "31.39",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "41.80",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "8.93",
+        "sourceRef": "NRM2 Section 1"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "8.93",
+        "sourceRef": "NRM2 Section 1"
+      }
+    },
+    "qsrl-smm7": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "52.29",
+        "sourceRef": "SMM7 F20.1"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "49.08",
+        "sourceRef": "SMM7 F20.1"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "55.17",
+        "sourceRef": "SMM7 M20.1"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "103.68",
+        "sourceRef": "SMM7 M60.1"
+      },
+      "LINTEL": {
+        "unit": "m",
+        "quantity": "8.50",
+        "sourceRef": "SMM7 F31.1"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "31.39",
+        "sourceRef": "SMM7 M13.1"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "46.40",
+        "sourceRef": "SMM7 L40.1"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "8.93",
+        "sourceRef": "SMM7 D20.1"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "8.93",
+        "sourceRef": "SMM7 E10.1"
+      }
+    },
+    "qsrl-besmm4": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "52.03",
+        "sourceRef": "NRM2 Section 11.1"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "49.08",
+        "sourceRef": "NRM2 Section 11.1"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "54.91",
+        "sourceRef": "NRM2 Section 11.2"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "103.88",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "LINTEL": {
+        "unit": "nr",
+        "quantity": "7",
+        "sourceRef": "NRM2 Section 11.1"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "31.39",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "41.80",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "8.93",
+        "sourceRef": "NRM2 Section 1"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "8.93",
+        "sourceRef": "NRM2 Section 1"
+      }
+    }
+  },
+  "measuredBy": "hand measurement — dimension sheets in this file",
+  "checkedBy": null,
+  "provisional": true
+}

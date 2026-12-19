@@ -20,7 +20,8 @@
 //   WALL.BLOCK.EXT          18 800 × 2 400 − 1 800×1 200 = 42 960 000 mm²  = 42.96 m²
 //   WALL.BLOCK.INT          no internal walls             =  0.00 m²
 //   RENDER.EXT              20 000 × 2 400 − 2 160 000   = 45 840 000 mm²  = 45.84 m²
-//   PLASTER.INT             17 600 × 2 400 − 2 160 000   = 40 080 000 mm²  = 40.08 m²
+//   PLASTER.INT             17 600 × 2 400 − net(w1)      = 41 340 000 mm²  = 41.34 m²
+//     net(w1) = 2 160 000 − (2×1200+1800)×300 = 900 000 mm²  (reveals offset deduction)
 //   LINTEL                  1 (window > threshold)        = 1 nr
 //   SCREED                  5400 × 3400                   = 18 360 000 mm²  = 18.36 m²
 //   SKIRTING                17 600 (no doors)             = 17 600 mm        = 17.60 m
@@ -69,10 +70,16 @@ export const expected = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '42.96', sourceRef: 'NRM2 Section 11.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00', sourceRef: 'NRM2 Section 11.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '45.84', sourceRef: 'NRM2 Section 11.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '40.08', sourceRef: 'NRM2 Section 29' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '41.34', sourceRef: 'NRM2 Section 29' },
   'LINTEL':         { unit: 'nr' as const, quantity: '1',     sourceRef: 'NRM2 Section 11.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '18.36', sourceRef: 'NRM2 Section 29' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '17.60', sourceRef: 'NRM2 Section 29' },
   'EXCAV.TRENCH':   { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 1' },
   'CONC.FOUND':     { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 1' },
+};
+
+export const meta = {
+  measuredBy: 'hand measurement — dimension sheets in this file',
+  checkedBy: null as string | null,
+  provisional: true,
 };

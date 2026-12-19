@@ -88,10 +88,11 @@ describe('BOQ happy-path: qsrl-nrm2 [boq-happy]', () => {
     expect(r.items['WALL.BLOCK.INT']?.quantity).toBe('12.96');
   });
 
-  it('[two-room-bungalow] PLASTER.INT uses room perimeters and deducts internal door twice', () => {
-    // 24 200 × 2 400 − 1 440 000 − 1 680 000×2 = 53 280 000 mm² = 53.28 m²
+  it('[two-room-bungalow] PLASTER.INT uses room perimeters, deducts both sides with reveals', () => {
+    // base = 24 200×2400 = 58 080 000; net(w1) = 360 000; net(d1×2) = 2 360 000
+    // 58 080 000 − 2 720 000 = 55 360 000 mm² = 55.36 m²
     const r = measure({ family: 'boq', ruleset: 'qsrl-nrm2', model: twoRoom.model });
-    expect(r.items['PLASTER.INT']?.quantity).toBe('53.28');
+    expect(r.items['PLASTER.INT']?.quantity).toBe('55.36');
   });
 
   it('[two-room-bungalow] SKIRTING deducts internal door width from both room perimeters', () => {

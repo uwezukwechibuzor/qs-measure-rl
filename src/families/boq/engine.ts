@@ -127,16 +127,30 @@ function computeInternalWallArea(params: BoqParams, model: BuildingModel): bigin
 function computeOpeningDeductions(params: BoqParams, model: BuildingModel): bigint {
   if (params.deductMethod === undefined || params.deductMethod === 'none') return 0n;
   const threshold = thresholdBigInt(params);
-  let total = 0n;
+  let net = 0n;
 
   for (const opening of model.openings) {
     if (!openingMatchesScope(opening, params.openingScope, model)) continue;
     const area = opening.widthMm * opening.heightMm;
     if (!shouldDeduct(area, params.deductMethod, threshold)) continue;
     const mult = params.twoSided === true && isInternalOpening(opening, model) ? 2n : 1n;
-    total += area * mult;
+    net += area * mult;
+
+    if (params.reveals === true) {
+      // Reveal = 2 jambs (each heightMm × wallThickness) + 1 soffit (widthMm × wallThickness)
+      const wallT = wallThicknessForOpening(opening, model);
+      const revealPerFace = (2n * opening.heightMm + opening.widthMm) * wallT;
+      net -= revealPerFace * mult;
+    }
   }
-  return total;
+  return net;
+}
+
+function wallThicknessForOpening(opening: Opening, model: BuildingModel): bigint {
+  for (const wall of model.internalWalls) {
+    if (wall.id === opening.hostWallId) return wall.thicknessMm;
+  }
+  return model.externalWallThicknessMm;
 }
 
 // ── Lintel by length (m) ─────────────────────────────────────────────────────

@@ -1,5 +1,12 @@
 {
-  "cross-standard.json": "sha256:e3cbea0fb4468086a7a0d01660a2acace197e7dd8283a5245508034e6334f4b3",
-  "single-room-box.json": "sha256:41d035e3b66946e966b4c5fcb5d9a29dd8d6274cda4a8dfc6cef370a8f4e6bde",
-  "two-room-bungalow.json": "sha256:e62083aab01d70cd9c593766cadd1c26d2bc2a6a391707dcc681a2cd0e47b86f"
+  "adversarial-enumerated.json": "sha256:7b1d6aab9c80df15235c02e89754c729438bd17ba721fdd994b6e08267457552",
+  "adversarial-full-house.json": "sha256:b47b12e49de4291216e6ff776baf8ab83fdcf62432161852d9daa9d4584d21aa",
+  "adversarial-girth.json": "sha256:9d072ce66e4db2e86675a77bb5f83c69b7b26b0ae9dfb1fc58f6b2e1d9883b49",
+  "adversarial-reveals.json": "sha256:de25659e8056d231236b53cea18e2bdf1f106f877551c6ad6944eb184bf86d34",
+  "adversarial-rounding.json": "sha256:12a62b52b56df6443b89a9360a3b0ade2c2929c90f22e4ef945aee9c25419f12",
+  "adversarial-thresholds.json": "sha256:553f67654d1e1d5a940d6caa5ee68ef55c7c0b4045d94eb5db1f0d831b18b780",
+  "adversarial-two-sided.json": "sha256:51069283a629a0175374332ededb9d2cecfaa6c9721de8f01c815ebe0684bf5d",
+  "cross-standard.json": "sha256:4c9f0b1f26af7d3a85d609bda1e25d217d642813962c96e071230f4c3bde9b5b",
+  "single-room-box.json": "sha256:9eb8c8bf80b2c1c673b4fb270c980557d42d96c2e4f8375f3cd7ee2884ff6a2b",
+  "two-room-bungalow.json": "sha256:2d041ca64950bfdb7b8bf11e4ff19d401b9f53cf2459aa2b22c2bf25f55ec089"
 }

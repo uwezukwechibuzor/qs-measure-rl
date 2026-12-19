@@ -26,8 +26,10 @@
 //   WALL.BLOCK.EXT  18 800 × 2 400 − 1 200×1 200    = 43 680 000 mm²  = 43.68 m²
 //   WALL.BLOCK.INT  2 × 3 400 × 2 400 − 800×2 100×2 = 12 960 000 mm²  = 12.96 m²
 //   RENDER.EXT      20 000 × 2 400 − 1 440 000       = 46 560 000 mm²  = 46.56 m²
-//   PLASTER.INT     24 200 × 2 400 − 1 440 000 − 1 680 000×2
-//                   = 58 080 000 − 4 800 000         = 53 280 000 mm²  = 53.28 m²
+//   PLASTER.INT     24 200 × 2 400 − net(w1) − net(d1×2)
+//     net(w1) = 1 440 000 − (2×1200+1200)×300 = 360 000 mm²
+//     net(d1×2) = 3 360 000 − (2×2100+800)×100×2 = 2 360 000 mm²
+//                   = 58 080 000 − 2 720 000         = 55 360 000 mm²  = 55.36 m²
 //   LINTEL          1 window + 1 internal door        = 2 nr
 //   SCREED          2650×3400 × 2                     = 18 020 000 mm²  = 18.02 m²
 //   SKIRTING        24 200 − 800×2 (int door)         = 22 600 mm        = 22.60 m
@@ -100,10 +102,16 @@ export const expected = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '43.68', sourceRef: 'NRM2 Section 11.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '12.96', sourceRef: 'NRM2 Section 11.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '46.56', sourceRef: 'NRM2 Section 11.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '53.28', sourceRef: 'NRM2 Section 29' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '55.36', sourceRef: 'NRM2 Section 29' },
   'LINTEL':         { unit: 'nr' as const, quantity: '2',     sourceRef: 'NRM2 Section 11.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '18.02', sourceRef: 'NRM2 Section 29' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '22.60', sourceRef: 'NRM2 Section 29' },
   'EXCAV.TRENCH':   { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 1' },
   'CONC.FOUND':     { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 1' },
+};
+
+export const meta = {
+  measuredBy: 'hand measurement — dimension sheets in this file',
+  checkedBy: null as string | null,
+  provisional: true,
 };

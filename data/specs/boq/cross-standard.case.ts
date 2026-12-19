@@ -29,7 +29,7 @@
 //   WALL.BLOCK.EXT          41.63 m²        41.63 m²        41.28 m²
 //   WALL.BLOCK.INT          0.00 m²         0.00 m²         0.00 m²
 //   RENDER.EXT              44.51 m²        44.51 m²        44.16 m²
-//   PLASTER.INT             38.75 m²        38.75 m²        38.40 m²
+//   PLASTER.INT             41.36 m²        41.36 m²        41.52 m²
 //   LINTEL                  2 nr            3.10 m          3 nr
 //   SCREED                  18.36 m²        18.36 m²        18.36 m²
 //   SKIRTING                16.70 m         17.60 m         16.70 m
@@ -47,8 +47,13 @@
 //   RENDER.EXT      NRM2/SMM7: 20 000 × 2 400 − 3 490 000 = 44 510 000 mm² = 44.51 m²
 //   RENDER.EXT      BESMM4:    20 000 × 2 400 − 3 840 000 = 44 160 000 mm² = 44.16 m²
 //
-//   PLASTER.INT     NRM2/SMM7: 17 600 × 2 400 − 3 490 000 = 38 750 000 mm² = 38.75 m²
-//   PLASTER.INT     BESMM4:    17 600 × 2 400 − 3 840 000 = 38 400 000 mm² = 38.40 m²
+//   PLASTER.INT     reveals reduce net deductions; net(B) = 1 600 000 − (2×1000+1600)×300
+//                  = 520 000 mm²; net(C) = 1 890 000 − (2×2100+900)×300 = 360 000 mm²
+//   PLASTER.INT     NRM2/SMM7: 42 240 000 − 880 000 = 41 360 000 mm² = 41.36 m²
+//   PLASTER.INT     BESMM4:    also deducts A; net(A) = 350 000 − 510 000 = −160 000 mm²
+//                  (reveals > opening face in this narrow+thick-wall case)
+//                  total net = −160 000 + 880 000 = 720 000 mm²
+//                  42 240 000 − 720 000 = 41 520 000 mm² = 41.52 m²
 //
 //   LINTEL NRM2:    2 nr  (openings B and C qualify, A does not)
 //   LINTEL SMM7:    B = 1600 + 2×150 = 1900 mm;  C = 900 + 2×150 = 1200 mm
@@ -116,7 +121,7 @@ export const expectedNrm2 = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '41.63', sourceRef: 'NRM2 Section 11.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00',  sourceRef: 'NRM2 Section 11.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '44.51', sourceRef: 'NRM2 Section 11.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '38.75', sourceRef: 'NRM2 Section 29' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '41.36', sourceRef: 'NRM2 Section 29' },
   'LINTEL':         { unit: 'nr' as const, quantity: '2',     sourceRef: 'NRM2 Section 11.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '18.36', sourceRef: 'NRM2 Section 29' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '16.70', sourceRef: 'NRM2 Section 29' },
@@ -128,7 +133,7 @@ export const expectedSmm7 = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '41.63', sourceRef: 'SMM7 F20.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00',  sourceRef: 'SMM7 F20.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '44.51', sourceRef: 'SMM7 M20.1' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '38.75', sourceRef: 'SMM7 M60.1' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '41.36', sourceRef: 'SMM7 M60.1' },
   'LINTEL':         { unit: 'm'  as const, quantity: '3.10',  sourceRef: 'SMM7 F31.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '18.36', sourceRef: 'SMM7 M13.1' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '17.60', sourceRef: 'SMM7 L40.1' },
@@ -140,7 +145,7 @@ export const expectedBesmm4 = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '41.28', sourceRef: 'NRM2 Section 11.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00',  sourceRef: 'NRM2 Section 11.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '44.16', sourceRef: 'NRM2 Section 11.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '38.40', sourceRef: 'NRM2 Section 29' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '41.52', sourceRef: 'NRM2 Section 29' },
   'LINTEL':         { unit: 'nr' as const, quantity: '3',     sourceRef: 'NRM2 Section 11.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '18.36', sourceRef: 'NRM2 Section 29' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '16.70', sourceRef: 'NRM2 Section 29' },
@@ -153,4 +158,10 @@ export const expected = {
   'qsrl-nrm2': expectedNrm2,
   'qsrl-smm7': expectedSmm7,
   'qsrl-besmm4': expectedBesmm4,
+};
+
+export const meta = {
+  measuredBy: 'hand measurement — dimension sheets in this file',
+  checkedBy: null as string | null,
+  provisional: true,
 };

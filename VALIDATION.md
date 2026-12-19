@@ -42,8 +42,17 @@ ruleset can enter release grading.
 | qsrl-nrm2 | single-room-box.json | NEEDS EXPERT | — | — | pending | — |
 | qsrl-nrm2 | two-room-bungalow.json | NEEDS EXPERT | — | — | pending | — |
 | qsrl-nrm2 | cross-standard.json | NEEDS EXPERT | — | — | pending | — |
+| qsrl-nrm2 | adversarial-girth.json | NEEDS EXPERT | — | — | pending | L-plan centreline = ext − 4t |
+| qsrl-nrm2 | adversarial-thresholds.json | NEEDS EXPERT | — | — | pending | Boundary openings |
+| qsrl-nrm2 | adversarial-two-sided.json | NEEDS EXPERT | — | — | pending | Two-sided deductions |
+| qsrl-nrm2 | adversarial-reveals.json | NEEDS EXPERT | — | — | pending | Per-wall-thickness reveals |
+| qsrl-nrm2 | adversarial-rounding.json | NEEDS EXPERT | — | — | pending | Half-up 2dp boundary values |
+| qsrl-nrm2 | adversarial-enumerated.json | NEEDS EXPERT | — | — | pending | Lintel count vs length |
+| qsrl-nrm2 | adversarial-full-house.json | NEEDS EXPERT | — | — | pending | 4-room integration |
 | qsrl-smm7 | cross-standard.json | NEEDS EXPERT | — | — | pending | — |
+| qsrl-smm7 | adversarial-full-house.json | NEEDS EXPERT | — | — | pending | SMM7 lintel bearing |
 | qsrl-besmm4 | cross-standard.json | NEEDS EXPERT | — | — | pending | — |
+| qsrl-besmm4 | adversarial-full-house.json | NEEDS EXPERT | — | — | pending | BESMM4 threshold |
 
 ---
 
