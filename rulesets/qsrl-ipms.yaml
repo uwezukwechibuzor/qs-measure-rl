@@ -1,0 +1,130 @@
+id: qsrl-ipms
+version: "1.0"
+title: QSRL rules derived from IPMS (International Property Measurement Standards, 2016)
+family: area
+derivedFrom:
+  standard: IPMS
+  publisher: IPMS Coalition
+  edition: "2016"
+rounding:
+  mode: 2dp-half-up
+  minimumOneUnit: false
+  scope: per-item
+
+# All rules are draft hypotheses. A qualified IPMS-accredited surveyor
+# must review before any rule is marked validated and recorded in VALIDATION.md.
+#
+# Key divergences from qsrl-cmp:
+#   • IPMS 2 adds covered terraces (CMP GIA does not).
+#   • IPMS headroom threshold is 1.8 m vs CMP's 1.5 m.
+#   • IPMS 3 does NOT exclude standalone columns (CMP NIA does).
+
+rules:
+  # ── Measurement line ────────────────────────────────────────────────────────
+
+  - id: MEASURE.EXTERNAL
+    sourceRef: IPMS Section 2 (IPMS 1 — measured from outside of external walls)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      baseArea: external
+
+  - id: MEASURE.INTERNAL
+    sourceRef: IPMS Section 3 (IPMS 2 — measured to internal dominant face)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      baseArea: internal
+
+  # ── Headroom ─────────────────────────────────────────────────────────────────
+  # IPMS uses 1.8 m as the headroom threshold (vs CMP's 1.5 m).
+  # Areas with effective headroom below 1.8 m are reported separately or excluded.
+
+  - id: HEADROOM.1800
+    sourceRef: IPMS Section 5 (areas with headroom below 1.8 m excluded from IPMS 2 and 3)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      headroomThresholdMm: 1800
+
+  # ── External element inclusion ───────────────────────────────────────────────
+  # IPMS 2 includes covered terraces (a component with floor above) but not open
+  # balconies or recessed entrances.
+
+  - id: IPMS2.INCL.COVERED
+    sourceRef: IPMS Section 3.1 (covered-terrace included as IPMS Component; open balcony excluded)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      addTags:
+        - covered-terrace
+
+  # ── IPMS 3 internal exclusions ───────────────────────────────────────────────
+  # IPMS 3 (Occupant Area) excludes service and common areas, structural walls
+  # and cores — but NOT isolated structural columns (they are within the
+  # occupant's exclusive area in IPMS interpretation).
+
+  - id: IPMS3.EXCL.STRUCTURAL
+    sourceRef: IPMS Section 4.1 (structural walls and cores excluded from IPMS 3)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      subtractTags:
+        - structural-wall
+        - stair-core
+        - lift-shaft
+
+  - id: IPMS3.EXCL.SERVICE
+    sourceRef: IPMS Section 4.2 (plant rooms and toilet blocks excluded)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      subtractTags:
+        - plant-room
+        - toilet-block
+
+  - id: IPMS3.EXCL.COMMON
+    sourceRef: IPMS Section 4.3 (common corridors and entrance halls excluded)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      subtractTags:
+        - corridor
+        - entrance-hall
+
+items:
+  # IPMS 1 — equivalent to GEA. Measured from external face of outer walls.
+  - code: IPMS1
+    unit: m2
+    sourceRef: IPMS Section 2
+    rules:
+      - MEASURE.EXTERNAL
+
+  # IPMS 2 — measured to internal dominant face. Includes covered terraces;
+  # excludes open balconies; excludes headroom below 1.8 m.
+  - code: IPMS2
+    unit: m2
+    sourceRef: IPMS Section 3
+    rules:
+      - MEASURE.INTERNAL
+      - HEADROOM.1800
+      - IPMS2.INCL.COVERED
+
+  # IPMS 3 — occupant area. IPMS 2 minus service/common areas; columns retained.
+  - code: IPMS3
+    unit: m2
+    sourceRef: IPMS Section 4
+    rules:
+      - MEASURE.INTERNAL
+      - HEADROOM.1800
+      - IPMS2.INCL.COVERED
+      - IPMS3.EXCL.STRUCTURAL
+      - IPMS3.EXCL.SERVICE
+      - IPMS3.EXCL.COMMON

@@ -29,6 +29,20 @@ the relevant standard. A rule may only be marked `validated` in its YAML after a
 | qsrl-besmm4 | OPENINGS.WALLING.INT | BESMM4 | thresholdMm2=250000 | NEEDS EXPERT | — | — | pending | Confirm internal wall threshold |
 | qsrl-besmm4 | OPENINGS.PLASTER | BESMM4 | thresholdMm2=250000 | NEEDS EXPERT | — | — | pending | Confirm plaster threshold |
 | qsrl-besmm4 | LINTEL.ENUMERATED | BESMM4 | thresholdMm2=250000 | NEEDS EXPERT | — | — | pending | Confirm lintel threshold |
+| qsrl-cmp | MEASURE.EXTERNAL | CMP Section 1 | baseArea=external | NEEDS EXPERT | — | — | pending | GEA measured from external face of perimeter walls |
+| qsrl-cmp | MEASURE.INTERNAL | CMP Section 2 | baseArea=internal | NEEDS EXPERT | — | — | pending | GIA measured from internal face; wall area = centreline × t |
+| qsrl-cmp | HEADROOM.1500 | CMP Section 2.1 | headroomThresholdMm=1500 | NEEDS EXPERT | — | — | pending | CMP 1.5 m headroom threshold for GIA/NIA exclusion |
+| qsrl-cmp | GIA.EXCL.EXTERNAL | CMP Section 2.2 | addTags=[] | NEEDS EXPERT | — | — | pending | External terraces/balconies not measured in GIA or NIA |
+| qsrl-cmp | NIA.EXCL.STRUCTURAL | CMP Section 3.1 | subtractTags=[structural-wall,column,stair-core,lift-shaft] | NEEDS EXPERT | — | — | pending | CMP NIA excludes columns; confirm column treatment |
+| qsrl-cmp | NIA.EXCL.SERVICE | CMP Section 3.2 | subtractTags=[plant-room,toilet-block] | NEEDS EXPERT | — | — | pending | Service area exclusions from NIA |
+| qsrl-cmp | NIA.EXCL.COMMON | CMP Section 3.3 | subtractTags=[corridor,entrance-hall] | NEEDS EXPERT | — | — | pending | Common area exclusions from NIA |
+| qsrl-ipms | MEASURE.EXTERNAL | IPMS Section 2 | baseArea=external | NEEDS EXPERT | — | — | pending | IPMS 1 measured from external face of outer walls |
+| qsrl-ipms | MEASURE.INTERNAL | IPMS Section 3 | baseArea=internal | NEEDS EXPERT | — | — | pending | IPMS 2/3 measured to internal dominant face |
+| qsrl-ipms | HEADROOM.1800 | IPMS Section 5 | headroomThresholdMm=1800 | NEEDS EXPERT | — | — | pending | IPMS 1.8 m headroom threshold (vs CMP 1.5 m) |
+| qsrl-ipms | IPMS2.INCL.COVERED | IPMS Section 3.1 | addTags=[covered-terrace] | NEEDS EXPERT | — | — | pending | IPMS 2 includes covered terraces; CMP GIA does not |
+| qsrl-ipms | IPMS3.EXCL.STRUCTURAL | IPMS Section 4.1 | subtractTags=[structural-wall,stair-core,lift-shaft] | NEEDS EXPERT | — | — | pending | IPMS 3 retains isolated columns (CMP NIA deducts them) |
+| qsrl-ipms | IPMS3.EXCL.SERVICE | IPMS Section 4.2 | subtractTags=[plant-room,toilet-block] | NEEDS EXPERT | — | — | pending | Service area exclusions from IPMS 3 |
+| qsrl-ipms | IPMS3.EXCL.COMMON | IPMS Section 4.3 | subtractTags=[corridor,entrance-hall] | NEEDS EXPERT | — | — | pending | Common area exclusions from IPMS 3 |
 
 ---
 
@@ -53,6 +67,10 @@ ruleset can enter release grading.
 | qsrl-smm7 | adversarial-full-house.json | NEEDS EXPERT | — | — | pending | SMM7 lintel bearing |
 | qsrl-besmm4 | cross-standard.json | NEEDS EXPERT | — | — | pending | — |
 | qsrl-besmm4 | adversarial-full-house.json | NEEDS EXPERT | — | — | pending | BESMM4 threshold |
+| qsrl-cmp | simple-office.json | NEEDS EXPERT | — | — | pending | GEA/GIA/NIA headroom + column treatment |
+| qsrl-cmp | multifloor-core.json | NEEDS EXPERT | — | — | pending | Multi-floor aggregation and element subtraction |
+| qsrl-ipms | simple-office.json | NEEDS EXPERT | — | — | pending | IPMS1/2/3; covered-terrace; 1800 headroom |
+| qsrl-ipms | multifloor-core.json | NEEDS EXPERT | — | — | pending | Multi-floor IPMS; covered-terrace on floor 3 only |
 
 ---
 
@@ -70,3 +88,12 @@ ruleset can enter release grading.
   for openings in blockwork are "extra over" or included in the deduction (§11), the basis of
   measurement for internal plaster (room perimeters vs. wall-by-wall), and the skirting
   deduction convention at doorways.
+- **qsrl-cmp** (all 7 rules): All rules are `draft`. A practising RICS-registered building
+  surveyor or valuer should review against the RICS Code of Measuring Practice 6th edition
+  (2007) before any rule is promoted to `validated`. Key items to confirm: 1.5 m headroom
+  threshold; treatment of column deductions in NIA; and whether covered terraces/balconies
+  are within or outside the measurement line for GIA.
+- **qsrl-ipms** (all 7 rules): All rules are `draft`. An IPMS-accredited surveyor should
+  review against the IPMS 2016 standard. Key divergences from qsrl-cmp to confirm: 1.8 m
+  vs 1.5 m headroom threshold; covered-terrace inclusion in IPMS 2 and 3; retention of
+  isolated structural columns in IPMS 3 (not excluded, unlike CMP NIA).

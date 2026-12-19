@@ -50,9 +50,40 @@ export interface BuildingModel {
 }
 
 // ── AreaModel ─────────────────────────────────────────────────────────────────
-// Floor-plate model for area measurement (Prompt 6).
+// Floor-plate model for area measurement.
+// All areas in integer mm²; all lengths in integer mm.
+
+export type ElementTag =
+  | 'column'
+  | 'structural-wall'
+  | 'stair-core'
+  | 'lift-shaft'
+  | 'plant-room'
+  | 'toilet-block'
+  | 'corridor'
+  | 'entrance-hall'
+  | 'balcony'
+  | 'covered-terrace'
+  | 'internal-partition'
+  | 'recessed-entrance';
+
+export interface AreaElement {
+  id: string;
+  tag: ElementTag;
+  areaMm2: bigint;         // measured area of this element
+  headroomMm?: bigint;     // actual headroom above this element; triggers exclusion if below ruleset threshold
+}
+
+export interface FloorPlate {
+  id: string;
+  externalOutline: Point[];        // CCW, external face of perimeter walls
+  externalWallThicknessMm: bigint;
+  elements: AreaElement[];         // tagged internal and external elements
+}
+
 export interface AreaModel {
   kind: 'area';
+  floors: FloorPlate[];
 }
 
 // ── CostPlanInput ─────────────────────────────────────────────────────────────

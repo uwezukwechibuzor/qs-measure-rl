@@ -1,0 +1,108 @@
+{
+  "name": "simple-office",
+  "family": "area",
+  "model": {
+    "kind": "area",
+    "floors": [
+      {
+        "id": "floor-1",
+        "externalOutline": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 10000,
+            "y": 0
+          },
+          {
+            "x": 10000,
+            "y": 8000
+          },
+          {
+            "x": 0,
+            "y": 8000
+          }
+        ],
+        "externalWallThicknessMm": 200,
+        "elements": [
+          {
+            "id": "sc-1",
+            "tag": "stair-core",
+            "areaMm2": 6000000
+          },
+          {
+            "id": "li-1",
+            "tag": "lift-shaft",
+            "areaMm2": 2250000
+          },
+          {
+            "id": "tl-1",
+            "tag": "toilet-block",
+            "areaMm2": 6000000
+          },
+          {
+            "id": "col-1",
+            "tag": "column",
+            "areaMm2": 360000
+          },
+          {
+            "id": "cor-1",
+            "tag": "corridor",
+            "areaMm2": 15200000
+          },
+          {
+            "id": "ct-1",
+            "tag": "covered-terrace",
+            "areaMm2": 6000000
+          },
+          {
+            "id": "lhr-1",
+            "tag": "internal-partition",
+            "areaMm2": 3000000,
+            "headroomMm": 1600
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "qsrl-cmp": {
+      "GEA": {
+        "unit": "m2",
+        "quantity": "80.00",
+        "sourceRef": "CMP Section 1"
+      },
+      "GIA": {
+        "unit": "m2",
+        "quantity": "72.96",
+        "sourceRef": "CMP Section 2"
+      },
+      "NIA": {
+        "unit": "m2",
+        "quantity": "43.15",
+        "sourceRef": "CMP Section 3"
+      }
+    },
+    "qsrl-ipms": {
+      "IPMS1": {
+        "unit": "m2",
+        "quantity": "80.00",
+        "sourceRef": "IPMS Section 2"
+      },
+      "IPMS2": {
+        "unit": "m2",
+        "quantity": "75.96",
+        "sourceRef": "IPMS Section 3"
+      },
+      "IPMS3": {
+        "unit": "m2",
+        "quantity": "46.51",
+        "sourceRef": "IPMS Section 4"
+      }
+    }
+  },
+  "measuredBy": "hand measurement — dimension sheets in this file",
+  "checkedBy": null,
+  "provisional": true
+}
