@@ -27,6 +27,7 @@ export interface InternalWall {
   id: string;
   thicknessMm: bigint;
   rooms: [string, string];  // [room-a id, room-b id]
+  segment?: { startMm: Point; endMm: Point };  // centreline; required for BOQ measurement
 }
 
 export interface Room {

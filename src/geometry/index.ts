@@ -5,6 +5,7 @@ export {
   areaMm2,
   cornerCounts,
   centreLineGirthMm,
+  internalGirthMm,
   translate,
   rotate90ccw,
 } from './polygon.js';

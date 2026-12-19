@@ -1,0 +1,190 @@
+id: qsrl-nrm2
+version: "1.0"
+title: QSRL rules derived from NRM2 (2nd edition 2012, RICS)
+family: boq
+derivedFrom:
+  standard: NRM2
+  publisher: RICS
+  edition: 2nd edition 2012
+rounding:
+  mode: 2dp-half-up
+  minimumOneUnit: false
+  scope: per-item
+
+rules:
+  - id: GIRTH.CENTRELINE
+    sourceRef: NRM2 Section 11 (superstructure — masonry)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      girthMethod: centre-line
+
+  - id: GIRTH.EXTERNAL
+    sourceRef: NRM2 Section 11 (superstructure — masonry)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      girthMethod: external
+
+  - id: HEIGHT.STOREY
+    sourceRef: NRM2 Section 11 (superstructure — masonry)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      heightMethod: storey
+
+  - id: OPENINGS.WALLING
+    sourceRef: NRM2 Section 11 (deductions for openings in external walling)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: external
+      deductMethod: gt-threshold
+      thresholdMm2: 500000
+      twoSided: false
+      reveals: false
+
+  - id: OPENINGS.WALLING.INT
+    sourceRef: NRM2 Section 11 (deductions for openings in internal walling)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: internal
+      deductMethod: gt-threshold
+      thresholdMm2: 500000
+      twoSided: true
+      reveals: false
+
+  - id: WALL.INT.BOTHFACES
+    sourceRef: NRM2 Section 11 (internal blockwork, measured over both faces)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      girthMethod: internal-wall-both-faces
+
+  - id: LINTEL.ENUMERATED
+    sourceRef: NRM2 Section 11 (lintels — enumerated, not measured by length)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      enumerated: true
+      openingScope: all
+      deductMethod: gt-threshold
+      thresholdMm2: 500000
+
+  - id: ROOMS.PERIMETER
+    sourceRef: NRM2 Section 29 (internal finishes — measured in rooms)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      girthMethod: room-perimeters
+
+  - id: OPENINGS.PLASTER
+    sourceRef: NRM2 Section 29 (deductions for openings in plaster)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      openingScope: all
+      deductMethod: gt-threshold
+      thresholdMm2: 500000
+      twoSided: true
+      reveals: true
+      frameAllowanceMm: 0
+
+  - id: SCREED.NET
+    sourceRef: NRM2 Section 29 (floor screeds — net area)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      measurementBasis: net-floor-area
+
+  - id: SKIRTING.DEDUCT_DOORS
+    sourceRef: NRM2 Section 29 (skirting — deduct at doorways)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      deductDoors: true
+
+  - id: FOUNDATION.CENTRELINE.VOL
+    sourceRef: NRM2 Section 1 (groundwork — trench excavation and strip foundations)
+    status: draft
+    validatedBy: null
+    validatedOn: null
+    params:
+      measurementBasis: volume
+      girthMethod: centre-line
+
+items:
+  - code: WALL.BLOCK.EXT
+    unit: m2
+    sourceRef: NRM2 Section 11.1
+    rules:
+      - GIRTH.CENTRELINE
+      - HEIGHT.STOREY
+      - OPENINGS.WALLING
+
+  - code: WALL.BLOCK.INT
+    unit: m2
+    sourceRef: NRM2 Section 11.1
+    rules:
+      - WALL.INT.BOTHFACES
+      - HEIGHT.STOREY
+      - OPENINGS.WALLING.INT
+
+  - code: RENDER.EXT
+    unit: m2
+    sourceRef: NRM2 Section 11.2
+    rules:
+      - GIRTH.EXTERNAL
+      - HEIGHT.STOREY
+      - OPENINGS.WALLING
+
+  - code: PLASTER.INT
+    unit: m2
+    sourceRef: NRM2 Section 29
+    rules:
+      - ROOMS.PERIMETER
+      - HEIGHT.STOREY
+      - OPENINGS.PLASTER
+
+  - code: LINTEL
+    unit: nr
+    sourceRef: NRM2 Section 11.1
+    rules:
+      - LINTEL.ENUMERATED
+
+  - code: SCREED
+    unit: m2
+    sourceRef: NRM2 Section 29
+    rules:
+      - SCREED.NET
+
+  - code: SKIRTING
+    unit: m
+    sourceRef: NRM2 Section 29
+    rules:
+      - ROOMS.PERIMETER
+      - SKIRTING.DEDUCT_DOORS
+
+  - code: EXCAV.TRENCH
+    unit: m3
+    sourceRef: NRM2 Section 1
+    rules:
+      - FOUNDATION.CENTRELINE.VOL
+
+  - code: CONC.FOUND
+    unit: m3
+    sourceRef: NRM2 Section 1
+    rules:
+      - FOUNDATION.CENTRELINE.VOL

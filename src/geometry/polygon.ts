@@ -73,3 +73,10 @@ export function translate(polygon: Point[], dx: bigint, dy: bigint): Point[] {
 export function rotate90ccw(polygon: Point[]): Point[] {
   return polygon.map(p => ({ x: -p.y, y: p.x }));
 }
+
+// Internal face girth of external walls: external perimeter − 8 × wall thickness.
+// At each of the 4 net-convex corners the path shortens by 2t (t on each axis);
+// net convex = 4 for all simple rectilinear polygons → total reduction = 8t.
+export function internalGirthMm(polygon: Point[], wallThicknessMm: bigint): bigint {
+  return perimeterMm(polygon) - 8n * wallThicknessMm;
+}

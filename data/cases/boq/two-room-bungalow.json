@@ -1,0 +1,161 @@
+{
+  "name": "two-room-bungalow",
+  "family": "boq",
+  "ruleset": "qsrl-nrm2",
+  "model": {
+    "kind": "building",
+    "storeyHeightMm": 2400,
+    "externalOutline": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 6000,
+        "y": 0
+      },
+      {
+        "x": 6000,
+        "y": 4000
+      },
+      {
+        "x": 0,
+        "y": 4000
+      }
+    ],
+    "externalWallThicknessMm": 300,
+    "internalWalls": [
+      {
+        "id": "wall-int-1",
+        "thicknessMm": 100,
+        "rooms": [
+          "room-west",
+          "room-east"
+        ],
+        "segment": {
+          "startMm": {
+            "x": 3000,
+            "y": 300
+          },
+          "endMm": {
+            "x": 3000,
+            "y": 3700
+          }
+        }
+      }
+    ],
+    "openings": [
+      {
+        "id": "w1",
+        "hostWallId": "ext-0",
+        "type": "window",
+        "widthMm": 1200,
+        "heightMm": 1200,
+        "distanceFromStartMm": 1500
+      },
+      {
+        "id": "d1",
+        "hostWallId": "wall-int-1",
+        "type": "door",
+        "widthMm": 800,
+        "heightMm": 2100,
+        "distanceFromStartMm": 900
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-west",
+        "outline": [
+          {
+            "x": 300,
+            "y": 300
+          },
+          {
+            "x": 2950,
+            "y": 300
+          },
+          {
+            "x": 2950,
+            "y": 3700
+          },
+          {
+            "x": 300,
+            "y": 3700
+          }
+        ]
+      },
+      {
+        "id": "room-east",
+        "outline": [
+          {
+            "x": 3050,
+            "y": 300
+          },
+          {
+            "x": 5700,
+            "y": 300
+          },
+          {
+            "x": 5700,
+            "y": 3700
+          },
+          {
+            "x": 3050,
+            "y": 3700
+          }
+        ]
+      }
+    ],
+    "foundation": {
+      "depthMm": 600,
+      "widthMm": 600
+    }
+  },
+  "expected": {
+    "WALL.BLOCK.EXT": {
+      "unit": "m2",
+      "quantity": "43.68",
+      "sourceRef": "NRM2 Section 11.1"
+    },
+    "WALL.BLOCK.INT": {
+      "unit": "m2",
+      "quantity": "12.96",
+      "sourceRef": "NRM2 Section 11.1"
+    },
+    "RENDER.EXT": {
+      "unit": "m2",
+      "quantity": "46.56",
+      "sourceRef": "NRM2 Section 11.2"
+    },
+    "PLASTER.INT": {
+      "unit": "m2",
+      "quantity": "53.28",
+      "sourceRef": "NRM2 Section 29"
+    },
+    "LINTEL": {
+      "unit": "nr",
+      "quantity": "2",
+      "sourceRef": "NRM2 Section 11.1"
+    },
+    "SCREED": {
+      "unit": "m2",
+      "quantity": "18.02",
+      "sourceRef": "NRM2 Section 29"
+    },
+    "SKIRTING": {
+      "unit": "m",
+      "quantity": "22.60",
+      "sourceRef": "NRM2 Section 29"
+    },
+    "EXCAV.TRENCH": {
+      "unit": "m3",
+      "quantity": "6.77",
+      "sourceRef": "NRM2 Section 1"
+    },
+    "CONC.FOUND": {
+      "unit": "m3",
+      "quantity": "6.77",
+      "sourceRef": "NRM2 Section 1"
+    }
+  }
+}

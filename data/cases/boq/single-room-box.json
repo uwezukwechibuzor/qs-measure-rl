@@ -1,0 +1,113 @@
+{
+  "name": "single-room-box",
+  "family": "boq",
+  "ruleset": "qsrl-nrm2",
+  "model": {
+    "kind": "building",
+    "storeyHeightMm": 2400,
+    "externalOutline": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 6000,
+        "y": 0
+      },
+      {
+        "x": 6000,
+        "y": 4000
+      },
+      {
+        "x": 0,
+        "y": 4000
+      }
+    ],
+    "externalWallThicknessMm": 300,
+    "internalWalls": [],
+    "openings": [
+      {
+        "id": "w1",
+        "hostWallId": "ext-0",
+        "type": "window",
+        "widthMm": 1800,
+        "heightMm": 1200,
+        "distanceFromStartMm": 1500
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-1",
+        "outline": [
+          {
+            "x": 300,
+            "y": 300
+          },
+          {
+            "x": 5700,
+            "y": 300
+          },
+          {
+            "x": 5700,
+            "y": 3700
+          },
+          {
+            "x": 300,
+            "y": 3700
+          }
+        ]
+      }
+    ],
+    "foundation": {
+      "depthMm": 600,
+      "widthMm": 600
+    }
+  },
+  "expected": {
+    "WALL.BLOCK.EXT": {
+      "unit": "m2",
+      "quantity": "42.96",
+      "sourceRef": "NRM2 Section 11.1"
+    },
+    "WALL.BLOCK.INT": {
+      "unit": "m2",
+      "quantity": "0.00",
+      "sourceRef": "NRM2 Section 11.1"
+    },
+    "RENDER.EXT": {
+      "unit": "m2",
+      "quantity": "45.84",
+      "sourceRef": "NRM2 Section 11.2"
+    },
+    "PLASTER.INT": {
+      "unit": "m2",
+      "quantity": "40.08",
+      "sourceRef": "NRM2 Section 29"
+    },
+    "LINTEL": {
+      "unit": "nr",
+      "quantity": "1",
+      "sourceRef": "NRM2 Section 11.1"
+    },
+    "SCREED": {
+      "unit": "m2",
+      "quantity": "18.36",
+      "sourceRef": "NRM2 Section 29"
+    },
+    "SKIRTING": {
+      "unit": "m",
+      "quantity": "17.60",
+      "sourceRef": "NRM2 Section 29"
+    },
+    "EXCAV.TRENCH": {
+      "unit": "m3",
+      "quantity": "6.77",
+      "sourceRef": "NRM2 Section 1"
+    },
+    "CONC.FOUND": {
+      "unit": "m3",
+      "quantity": "6.77",
+      "sourceRef": "NRM2 Section 1"
+    }
+  }
+}

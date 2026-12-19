@@ -9,7 +9,18 @@ the relevant standard. A rule may only be marked `validated` in its YAML after a
 
 | ruleset | rule id | sourceRef | proposed params (summary) | reviewer | qualification | date | decision | notes |
 |---------|---------|-----------|--------------------------|----------|---------------|------|----------|-------|
-| — | — | — | — | — | — | — | — | Awaiting Prompt 3 |
+| qsrl-nrm2 | GIRTH.CENTRELINE | NRM2 §11 | girthMethod=centre-line | NEEDS EXPERT | — | — | pending | External wall centreline girth = perimeter − 4t |
+| qsrl-nrm2 | GIRTH.EXTERNAL | NRM2 §11 | girthMethod=external | NEEDS EXPERT | — | — | pending | Render: measure at external face of walls |
+| qsrl-nrm2 | HEIGHT.STOREY | NRM2 §11 | heightMethod=storey | NEEDS EXPERT | — | — | pending | Wall height = floor to ceiling (storey height) |
+| qsrl-nrm2 | OPENINGS.WALLING | NRM2 §11 | deduct gt-threshold 0.5m², external, one-sided | NEEDS EXPERT | — | — | pending | Confirm 0.5m² threshold and one-sided deduction for external blockwork |
+| qsrl-nrm2 | OPENINGS.WALLING.INT | NRM2 §11 | deduct gt-threshold 0.5m², internal, two-sided | NEEDS EXPERT | — | — | pending | Confirm threshold and both-face deduction for internal blockwork |
+| qsrl-nrm2 | WALL.INT.BOTHFACES | NRM2 §11 | girthMethod=internal-wall-both-faces | NEEDS EXPERT | — | — | pending | Internal blockwork measured over both faces |
+| qsrl-nrm2 | LINTEL.ENUMERATED | NRM2 §11 | enumerated=true, deduct gt-threshold 0.5m², all openings | NEEDS EXPERT | — | — | pending | Confirm lintels are enumerated (nr) for openings > 0.5m² |
+| qsrl-nrm2 | ROOMS.PERIMETER | NRM2 §29 | girthMethod=room-perimeters | NEEDS EXPERT | — | — | pending | Internal finishes measured using sum of room perimeters |
+| qsrl-nrm2 | OPENINGS.PLASTER | NRM2 §29 | deduct gt-threshold 0.5m², all openings, two-sided, reveals=true | NEEDS EXPERT | — | — | pending | Confirm threshold, two-sided for internal walls, reveals measured |
+| qsrl-nrm2 | SCREED.NET | NRM2 §29 | measurementBasis=net-floor-area | NEEDS EXPERT | — | — | pending | Floor screed measured as net room area |
+| qsrl-nrm2 | SKIRTING.DEDUCT_DOORS | NRM2 §29 | deductDoors=true | NEEDS EXPERT | — | — | pending | Skirting deducted at doorways (each face) |
+| qsrl-nrm2 | FOUNDATION.CENTRELINE.VOL | NRM2 §1 | measurementBasis=volume, girthMethod=centre-line | NEEDS EXPERT | — | — | pending | Foundation volume = centreline girth × depth × width |
 
 ---
 
@@ -20,7 +31,8 @@ ruleset can enter release grading.
 
 | ruleset | fixture file | checker | qualification | date | result | notes |
 |---------|-------------|---------|---------------|------|--------|-------|
-| — | — | — | — | — | — | Awaiting Prompt 3 |
+| qsrl-nrm2 | single-room-box.json | NEEDS EXPERT | — | — | pending | — |
+| qsrl-nrm2 | two-room-bungalow.json | NEEDS EXPERT | — | — | pending | — |
 
 ---
 
@@ -31,4 +43,10 @@ ruleset can enter release grading.
 
 ### NEEDS EXPERT
 
-(none yet)
+- **qsrl-nrm2** (all 12 rules): All rules are `draft`. A practising QS holding a current
+  RICS or equivalent qualification should blind-check each rule against NRM2 2nd edition
+  (2012) before any rule is promoted to `validated`. See rule sign-off table above.
+- In particular, verify: the 500,000 mm² opening deduction threshold (§11), whether reveals
+  for openings in blockwork are "extra over" or included in the deduction (§11), the basis of
+  measurement for internal plaster (room perimeters vs. wall-by-wall), and the skirting
+  deduction convention at doorways.
