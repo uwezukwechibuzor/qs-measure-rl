@@ -3,6 +3,7 @@ import { MeasureError } from './errors.js';
 import { measureBoq } from './families/boq/index.js';
 import { measureArea } from './families/area/index.js';
 import { measureCostPlan } from './families/costplan/index.js';
+import { measureBoqExtract } from './families/boq-extract/index.js';
 
 export function measure(req: MeasureRequest): MeasureResult {
   if (req.family === 'boq') {
@@ -13,6 +14,9 @@ export function measure(req: MeasureRequest): MeasureResult {
   }
   if (req.family === 'costplan') {
     return measureCostPlan(req);
+  }
+  if (req.family === 'boq-extract') {
+    return measureBoqExtract(req);
   }
   throw new MeasureError('UNSUPPORTED_FEATURE', `Family '${req.family}' is not yet implemented`);
 }

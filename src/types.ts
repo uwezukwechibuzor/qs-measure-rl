@@ -1,4 +1,4 @@
-export type Family = 'boq' | 'area' | 'costplan';
+export type Family = 'boq' | 'area' | 'costplan' | 'boq-extract';
 
 export type Unit = 'm' | 'm2' | 'm3' | 'nr' | 't' | 'kg' | 'l' | 'h' | 'sum';
 
@@ -104,12 +104,21 @@ export interface CostPlanInput {
   elements: CostPlanElement[];
 }
 
+// ── DrawingDescription ────────────────────────────────────────────────────────
+// Free-text description of a building from a measurement schedule.
+// Used by the boq-extract family; parsed into a BuildingModel before measurement.
+
+export interface DrawingDescription {
+  kind: 'drawing-description';
+  text: string;
+}
+
 // ── Public API ────────────────────────────────────────────────────────────────
 
 export interface MeasureRequest {
   family: Family;
   ruleset: string;  // e.g. "qsrl-nrm2@1.0"
-  model: BuildingModel | AreaModel | CostPlanInput;
+  model: BuildingModel | AreaModel | CostPlanInput | DrawingDescription;
 }
 
 export interface MeasureResult {

@@ -199,7 +199,7 @@ if (cases.length === 0 && mode === 'release') {
 }
 
 // ── Family weights ─────────────────────────────────────────────────────────────
-const FAMILY_WEIGHTS: Record<string, number> = { boq: 0.50, area: 0.25, costplan: 0.25 };
+const FAMILY_WEIGHTS: Record<string, number> = { boq: 0.35, 'boq-extract': 0.15, area: 0.25, costplan: 0.25 };
 // Within BOQ, cross-standard must carry at least 30% of BOQ weight.
 const BOQ_CROSS_MIN = 0.30;
 

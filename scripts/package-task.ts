@@ -64,6 +64,7 @@ const ALLOWED_EXAMPLES = new Set([
   'area/multifloor-core.json',
   'costplan/simple-costplan.json',
   'costplan/full-elemental.json',
+  'boq-extract/extract-terrace-spec.json',
 ]);
 
 const EXAMPLES_DIR = join(TASK_DIR, 'examples');
@@ -91,7 +92,7 @@ for (const f of allFiles(EXAMPLES_DIR)) {
 
 // Hidden adversarial cases must NOT appear in task/
 const CASES_DIR = join(ROOT, 'data', 'cases');
-for (const family of ['boq', 'area', 'costplan']) {
+for (const family of ['boq', 'boq-extract', 'area', 'costplan']) {
   const dir = join(CASES_DIR, family);
   if (!existsSync(dir)) continue;
   for (const file of readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'MANIFEST.json')) {

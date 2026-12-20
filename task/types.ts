@@ -1,7 +1,7 @@
 // Public type definitions for the QSRL measurement task.
 // All integer fields are BigInt (mm, mm², pence). No floats in src/.
 
-export type Family = 'boq' | 'area' | 'costplan';
+export type Family = 'boq' | 'area' | 'costplan' | 'boq-extract';
 
 export type Unit = 'm' | 'm2' | 'm3' | 'nr' | 't' | 'kg' | 'l' | 'h' | 'sum';
 
@@ -98,12 +98,19 @@ export interface CostPlanInput {
   elements: CostPlanElement[];
 }
 
+// ── DrawingDescription ────────────────────────────────────────────────────────
+
+export interface DrawingDescription {
+  kind: 'drawing-description';
+  text: string;
+}
+
 // ── Public API ────────────────────────────────────────────────────────────────
 
 export interface MeasureRequest {
   family: Family;
   ruleset: string;
-  model: BuildingModel | AreaModel | CostPlanInput;
+  model: BuildingModel | AreaModel | CostPlanInput | DrawingDescription;
 }
 
 export interface MeasureResult {

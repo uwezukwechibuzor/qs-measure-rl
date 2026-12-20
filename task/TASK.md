@@ -15,9 +15,9 @@ export function measure(req: MeasureRequest): MeasureResult { ... }
 
 | field | type | description |
 |---|---|---|
-| `family` | `'boq' \| 'area' \| 'costplan'` | measurement family |
+| `family` | `'boq' \| 'area' \| 'costplan' \| 'boq-extract'` | measurement family |
 | `ruleset` | `string` | ruleset id, e.g. `'qsrl-nrm2'` |
-| `model` | `BuildingModel \| AreaModel \| CostPlanInput` | input model |
+| `model` | `BuildingModel \| AreaModel \| CostPlanInput \| DrawingDescription` | input model |
 
 `MeasureResult` has two fields:
 
@@ -94,11 +94,35 @@ Summary lines always present: `WORKS.SUBTOTAL`, `COST.EX.INFLATION`, `COST.TOTAL
 - All division is half-up: `q = n/d; r = n%d; if (r*2n >= d) q++`.
 - Round **once per item**, never re-round an already-rounded value.
 
+### Extract (`boq-extract`)
+
+Model: `DrawingDescription` with `kind: 'drawing-description'` and `text` — a
+free-text measurement schedule in the format shown in `examples/`.
+
+Your implementation must:
+1. Parse the description text to extract the building geometry, openings, and
+   foundation dimensions.
+2. Construct a `BuildingModel` from the parsed data.
+3. Call your BOQ measurement logic with the constructed model and the given ruleset.
+
+The description text uses these conventions:
+- Dimensions are in integer mm with space as the thousands separator (e.g. `9 000`).
+- `External plan: W × D mm` gives the E-W × N-S plan dimensions to outer wall faces.
+- `Storey height: H mm` gives the full storey height.
+- `External wall thickness: T mm` gives the uniform external wall thickness.
+- Internal walls are described as `Wall X: N-S|E-W, centreline [xy] = C mm from [west|south] face, thickness T mm`.
+- Foundation: `depth D mm, trench width W mm`.
+- Openings are grouped under elevation sections (`South elevation`, `East elevation`, etc.)
+  or internal wall sections (`Wall X`), each with `N no. W × H mm window|door` lines.
+
+The standard measurement rules (threshold deductions, reveals, centre-line girth,
+internal wall two-sided measurement, etc.) all apply — the same as for the `boq` family.
+
 ## Scoring
 
 Your `measure()` is called once per (case, ruleset) pair. Each item is compared
 exactly (quantity string + unit code). Your score is the fraction of items
-exactly correct. Family weights: BOQ 50%, area 25%, cost-plan 25%.
+exactly correct. Family weights: BOQ 35%, extract 15%, area 25%, cost-plan 25%.
 
 ## Examples
 
