@@ -74,10 +74,11 @@ export const KNOWN_MODELS: ReadonlyArray<string> = [
   'gemini-4-carbon',
   'gemini-flash-lite-latest',
   'gemini-flash-latest',
-  // ── Groq (GROQ_API_KEY) — free tier ──────────────────────────────────────
-  'openai/gpt-oss-20b',
-  'openai/gpt-oss-120b',
-  'qwen/qwen3.8-27b',
+  // ── Groq (GROQ_API_KEY) — NOTE: free tier TPM cap (~7-8K) is below the
+  //    ~10K-token eval prompt. Requires Dev Tier upgrade at console.groq.com.
+  // 'openai/gpt-oss-20b',
+  // 'openai/gpt-oss-120b',
+  // 'qwen/qwen3.8-27b',
   // ── OpenRouter (OPENROUTER_API_KEY) — :free = no cost ────────────────────
   'nvidia/nemotron-3-ultra-550b-a55b:free',
   'nvidia/nemotron-3.5-lightning:free',
@@ -352,7 +353,7 @@ export async function callModel(model: string, apiKey: string, prompt: string): 
 
 // ── Pending placeholder ───────────────────────────────────────────────────────
 
-function writePending(outDir: string, model: string): void {
+function writePending(outDir: string, model: string, reason = 'no API key'): void {
   mkdirSync(outDir, { recursive: true });
   const measurePath = join(outDir, 'measure.ts');
   if (!existsSync(measurePath)) {
@@ -360,10 +361,10 @@ function writePending(outDir: string, model: string): void {
   }
   writeFileSync(
     join(outDir, 'meta.json'),
-    JSON.stringify({ model, status: 'pending', runAt: new Date().toISOString() }, null, 2) + '\n',
+    JSON.stringify({ model, status: 'pending', reason, runAt: new Date().toISOString() }, null, 2) + '\n',
     'utf8',
   );
-  process.stdout.write(`[baseline] No API key for ${model} — wrote pending placeholder.\n`);
+  process.stdout.write(`[baseline] ${model} → pending (${reason})\n`);
 }
 
 // ── Grade helper ──────────────────────────────────────────────────────────────
@@ -408,7 +409,7 @@ async function runModel(model: string, apiKey: string | undefined): Promise<void
   mkdirSync(outDir, { recursive: true });
 
   if (!apiKey) {
-    writePending(outDir, model);
+    writePending(outDir, model, 'no API key in environment');
     return;
   }
 
@@ -420,16 +421,25 @@ async function runModel(model: string, apiKey: string | undefined): Promise<void
   try {
     response = await callModel(model, apiKey, prompt);
   } catch (err) {
-    process.stderr.write(`[baseline] API call failed for ${model}: ${String(err)}\n`);
-    writePending(outDir, model);
+    const msg = String(err);
+    if (msg.includes('413') || msg.includes('Request too large') || msg.includes('ITPM') || msg.includes('TPM')) {
+      process.stderr.write(`[baseline] ${model}: prompt exceeds free-tier token limit — upgrade to Dev Tier.\n`);
+      writePending(outDir, model, 'prompt too large for free tier');
+    } else if (msg.includes('402') || msg.includes('subscription') || msg.includes('billing')) {
+      process.stderr.write(`[baseline] ${model}: API key requires a paid subscription.\n`);
+      writePending(outDir, model, 'billing — paid plan required');
+    } else {
+      process.stderr.write(`[baseline] API call failed for ${model}: ${msg}\n`);
+      writePending(outDir, model, 'api error');
+    }
     return;
   }
 
   const durationMs = Date.now() - start;
 
   if (!response.responseTs.trim()) {
-    process.stderr.write(`[baseline] Empty response from ${model}\n`);
-    writePending(outDir, model);
+    process.stderr.write(`[baseline] ${model}: empty response — model may not support this task.\n`);
+    writePending(outDir, model, 'empty response');
     return;
   }
 
