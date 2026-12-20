@@ -75,47 +75,47 @@
       "WALL.BLOCK.EXT": {
         "unit": "m2",
         "quantity": "22.06",
-        "sourceRef": "NRM2 Section 11.1"
+        "sourceRef": "NRM2 Section 14.1"
       },
       "WALL.BLOCK.INT": {
         "unit": "m2",
         "quantity": "0.00",
-        "sourceRef": "NRM2 Section 11.1"
+        "sourceRef": "NRM2 Section 14.1"
       },
       "RENDER.EXT": {
         "unit": "m2",
         "quantity": "23.50",
-        "sourceRef": "NRM2 Section 11.2"
+        "sourceRef": "NRM2 Section 14.2"
       },
       "PLASTER.INT": {
         "unit": "m2",
         "quantity": "20.99",
-        "sourceRef": "NRM2 Section 29"
+        "sourceRef": "NRM2 Section 28"
       },
       "LINTEL": {
         "unit": "nr",
         "quantity": "1",
-        "sourceRef": "NRM2 Section 11.1"
+        "sourceRef": "NRM2 Section 14.1"
       },
       "SCREED": {
         "unit": "m2",
         "quantity": "4.59",
-        "sourceRef": "NRM2 Section 29"
+        "sourceRef": "NRM2 Section 28"
       },
       "SKIRTING": {
         "unit": "m",
         "quantity": "8.80",
-        "sourceRef": "NRM2 Section 29"
+        "sourceRef": "NRM2 Section 28"
       },
       "EXCAV.TRENCH": {
         "unit": "m3",
         "quantity": "3.38",
-        "sourceRef": "NRM2 Section 1"
+        "sourceRef": "NRM2 Section 5"
       },
       "CONC.FOUND": {
         "unit": "m3",
         "quantity": "3.38",
-        "sourceRef": "NRM2 Section 1"
+        "sourceRef": "NRM2 Section 5"
       }
     },
     "qsrl-smm7": {
@@ -169,47 +169,47 @@
       "WALL.BLOCK.EXT": {
         "unit": "m2",
         "quantity": "21.81",
-        "sourceRef": "NRM2 Section 11.1"
+        "sourceRef": "NRM2 Section 14.1"
       },
       "WALL.BLOCK.INT": {
         "unit": "m2",
         "quantity": "0.00",
-        "sourceRef": "NRM2 Section 11.1"
+        "sourceRef": "NRM2 Section 14.1"
       },
       "RENDER.EXT": {
         "unit": "m2",
         "quantity": "23.25",
-        "sourceRef": "NRM2 Section 11.2"
+        "sourceRef": "NRM2 Section 14.2"
       },
       "PLASTER.INT": {
         "unit": "m2",
         "quantity": "20.99",
-        "sourceRef": "NRM2 Section 29"
+        "sourceRef": "NRM2 Section 28"
       },
       "LINTEL": {
         "unit": "nr",
         "quantity": "2",
-        "sourceRef": "NRM2 Section 11.1"
+        "sourceRef": "NRM2 Section 14.1"
       },
       "SCREED": {
         "unit": "m2",
         "quantity": "4.59",
-        "sourceRef": "NRM2 Section 29"
+        "sourceRef": "NRM2 Section 28"
       },
       "SKIRTING": {
         "unit": "m",
         "quantity": "8.80",
-        "sourceRef": "NRM2 Section 29"
+        "sourceRef": "NRM2 Section 28"
       },
       "EXCAV.TRENCH": {
         "unit": "m3",
         "quantity": "3.38",
-        "sourceRef": "NRM2 Section 1"
+        "sourceRef": "NRM2 Section 5"
       },
       "CONC.FOUND": {
         "unit": "m3",
         "quantity": "3.38",
-        "sourceRef": "NRM2 Section 1"
+        "sourceRef": "NRM2 Section 5"
       }
     }
   },

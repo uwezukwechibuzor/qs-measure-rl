@@ -67,15 +67,15 @@ export const model: BuildingModel = {
 };
 
 const items = {
-  'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '42.96', sourceRef: 'NRM2 Section 11.1' },
-  'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00', sourceRef: 'NRM2 Section 11.1' },
-  'RENDER.EXT':     { unit: 'm2' as const, quantity: '45.84', sourceRef: 'NRM2 Section 11.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '41.34', sourceRef: 'NRM2 Section 29' },
-  'LINTEL':         { unit: 'nr' as const, quantity: '1',     sourceRef: 'NRM2 Section 11.1' },
-  'SCREED':         { unit: 'm2' as const, quantity: '18.36', sourceRef: 'NRM2 Section 29' },
-  'SKIRTING':       { unit: 'm'  as const, quantity: '17.60', sourceRef: 'NRM2 Section 29' },
-  'EXCAV.TRENCH':   { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 1' },
-  'CONC.FOUND':     { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 1' },
+  'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '42.96', sourceRef: 'NRM2 Section 14.1' },
+  'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00', sourceRef: 'NRM2 Section 14.1' },
+  'RENDER.EXT':     { unit: 'm2' as const, quantity: '45.84', sourceRef: 'NRM2 Section 14.2' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '41.34', sourceRef: 'NRM2 Section 28' },
+  'LINTEL':         { unit: 'nr' as const, quantity: '1',     sourceRef: 'NRM2 Section 14.1' },
+  'SCREED':         { unit: 'm2' as const, quantity: '18.36', sourceRef: 'NRM2 Section 28' },
+  'SKIRTING':       { unit: 'm'  as const, quantity: '17.60', sourceRef: 'NRM2 Section 28' },
+  'EXCAV.TRENCH':   { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 5' },
+  'CONC.FOUND':     { unit: 'm3' as const, quantity: '6.77',  sourceRef: 'NRM2 Section 5' },
 };
 export const expected = { 'qsrl-nrm2': items };
 

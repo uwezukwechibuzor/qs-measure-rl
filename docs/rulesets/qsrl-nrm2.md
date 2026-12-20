@@ -1,8 +1,8 @@
-# QSRL rules derived from NRM2 (2nd edition 2012, RICS)
+# QSRL rules derived from NRM2 (2nd edition October 2021, RICS)
 
 **ID:** `qsrl-nrm2@1.0`  
 **Family:** boq  
-**Derived from:** NRM2 — RICS (2nd edition 2012)  
+**Derived from:** NRM2 — RICS (2nd edition October 2021)  
 
 ## Rounding
 
@@ -14,7 +14,7 @@ Scope: per-item
 
 ### GIRTH.CENTRELINE
 
-**Source:** NRM2 Section 11 (superstructure — masonry)  
+**Source:** NRM2 Section 14 (masonry — all walling measured on centre line)  
 **Status:** draft  
 
 **Parameters:**
@@ -25,7 +25,7 @@ Scope: per-item
 
 ### GIRTH.EXTERNAL
 
-**Source:** NRM2 Section 11 (superstructure — masonry)  
+**Source:** NRM2 Section 14 (masonry — render/external face girth)  
 **Status:** draft  
 
 **Parameters:**
@@ -36,7 +36,7 @@ Scope: per-item
 
 ### HEIGHT.STOREY
 
-**Source:** NRM2 Section 11 (superstructure — masonry)  
+**Source:** NRM2 Section 14 (masonry — wall height floor to ceiling)  
 **Status:** draft  
 
 **Parameters:**
@@ -47,7 +47,7 @@ Scope: per-item
 
 ### OPENINGS.WALLING
 
-**Source:** NRM2 Section 11 (deductions for openings in external walling)  
+**Source:** NRM2 Section 14 item 1 Note 6 (no deduction for voids ≤ 0.50m²)  
 **Status:** draft  
 
 **Parameters:**
@@ -62,7 +62,7 @@ Scope: per-item
 
 ### OPENINGS.WALLING.INT
 
-**Source:** NRM2 Section 11 (deductions for openings in internal walling)  
+**Source:** NRM2 Section 14 item 1 Note 6 (internal walling, same threshold)  
 **Status:** draft  
 
 **Parameters:**
@@ -77,7 +77,7 @@ Scope: per-item
 
 ### WALL.INT.BOTHFACES
 
-**Source:** NRM2 Section 11 (internal blockwork, measured over both faces)  
+**Source:** NRM2 Section 14 (internal blockwork, measured over both faces)  
 **Status:** draft  
 
 **Parameters:**
@@ -88,7 +88,7 @@ Scope: per-item
 
 ### LINTEL.ENUMERATED
 
-**Source:** NRM2 Section 11 (lintels — enumerated, not measured by length)  
+**Source:** NRM2 Section 14 item 12 / item 25 (lintels at opening perimeters)  
 **Status:** draft  
 
 **Parameters:**
@@ -102,7 +102,7 @@ Scope: per-item
 
 ### ROOMS.PERIMETER
 
-**Source:** NRM2 Section 29 (internal finishes — measured in rooms)  
+**Source:** NRM2 Section 28 (floor, wall, ceiling finishings — internal)  
 **Status:** draft  
 
 **Parameters:**
@@ -113,7 +113,7 @@ Scope: per-item
 
 ### OPENINGS.PLASTER
 
-**Source:** NRM2 Section 29 (deductions for openings in plaster)  
+**Source:** NRM2 Section 28 Note 3 (no deduction for voids ≤ 1m² in finishes)  
 **Status:** draft  
 
 **Parameters:**
@@ -129,7 +129,7 @@ Scope: per-item
 
 ### SCREED.NET
 
-**Source:** NRM2 Section 29 (floor screeds — net area)  
+**Source:** NRM2 Section 28 Note 1 (area measured net in contact with base)  
 **Status:** draft  
 
 **Parameters:**
@@ -140,7 +140,7 @@ Scope: per-item
 
 ### SKIRTING.DEDUCT_DOORS
 
-**Source:** NRM2 Section 29 (skirting — deduct at doorways)  
+**Source:** NRM2 Section 28 item 14 (skirtings — deduction at doorways)  
 **Status:** draft  
 
 **Parameters:**
@@ -151,7 +151,7 @@ Scope: per-item
 
 ### FOUNDATION.CENTRELINE.VOL
 
-**Source:** NRM2 Section 1 (groundwork — trench excavation and strip foundations)  
+**Source:** NRM2 Section 5 (excavating and filling — trench excavation)  
 **Status:** draft  
 
 **Parameters:**
@@ -165,12 +165,12 @@ Scope: per-item
 
 | Code | Unit | Source | Rules |
 |------|------|--------|-------|
-| `WALL.BLOCK.EXT` | m2 | NRM2 Section 11.1 | GIRTH.CENTRELINE, HEIGHT.STOREY, OPENINGS.WALLING |
-| `WALL.BLOCK.INT` | m2 | NRM2 Section 11.1 | WALL.INT.BOTHFACES, HEIGHT.STOREY, OPENINGS.WALLING.INT |
-| `RENDER.EXT` | m2 | NRM2 Section 11.2 | GIRTH.EXTERNAL, HEIGHT.STOREY, OPENINGS.WALLING |
-| `PLASTER.INT` | m2 | NRM2 Section 29 | ROOMS.PERIMETER, HEIGHT.STOREY, OPENINGS.PLASTER |
-| `LINTEL` | nr | NRM2 Section 11.1 | LINTEL.ENUMERATED |
-| `SCREED` | m2 | NRM2 Section 29 | SCREED.NET |
-| `SKIRTING` | m | NRM2 Section 29 | ROOMS.PERIMETER, SKIRTING.DEDUCT_DOORS |
-| `EXCAV.TRENCH` | m3 | NRM2 Section 1 | FOUNDATION.CENTRELINE.VOL |
-| `CONC.FOUND` | m3 | NRM2 Section 1 | FOUNDATION.CENTRELINE.VOL |
+| `WALL.BLOCK.EXT` | m2 | NRM2 Section 14.1 | GIRTH.CENTRELINE, HEIGHT.STOREY, OPENINGS.WALLING |
+| `WALL.BLOCK.INT` | m2 | NRM2 Section 14.1 | WALL.INT.BOTHFACES, HEIGHT.STOREY, OPENINGS.WALLING.INT |
+| `RENDER.EXT` | m2 | NRM2 Section 14.2 | GIRTH.EXTERNAL, HEIGHT.STOREY, OPENINGS.WALLING |
+| `PLASTER.INT` | m2 | NRM2 Section 28 | ROOMS.PERIMETER, HEIGHT.STOREY, OPENINGS.PLASTER |
+| `LINTEL` | nr | NRM2 Section 14.1 | LINTEL.ENUMERATED |
+| `SCREED` | m2 | NRM2 Section 28 | SCREED.NET |
+| `SKIRTING` | m | NRM2 Section 28 | ROOMS.PERIMETER, SKIRTING.DEDUCT_DOORS |
+| `EXCAV.TRENCH` | m3 | NRM2 Section 5 | FOUNDATION.CENTRELINE.VOL |
+| `CONC.FOUND` | m3 | NRM2 Section 5 | FOUNDATION.CENTRELINE.VOL |
