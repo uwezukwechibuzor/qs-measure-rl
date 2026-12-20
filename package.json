@@ -14,6 +14,7 @@
     "divergence": "tsx scripts/diff-rulesets.ts",
     "divergence:check": "tsx scripts/diff-rulesets.ts --check",
     "cases": "tsx scripts/generate-cases.ts",
+    "baseline": "tsx baselines/run-baseline.ts",
     "grade": "tsx scripts/grade.ts",
     "package-task": "tsx scripts/package-task.ts",
     "verify": "tsc --noEmit && eslint . && tsx scripts/render-rulesets.ts --check && tsx scripts/diff-rulesets.ts --check && vitest run && tsx scripts/grade.ts --mode dev --expect-binary && tsx scripts/package-task.ts"

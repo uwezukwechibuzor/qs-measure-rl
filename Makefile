@@ -26,6 +26,12 @@ cases: ## Generate JSON cases from TypeScript specs
 grade: ## Grade reference; set SUBMISSION to override
 	tsx scripts/grade.ts --mode dev --out reward.json $(if $(SUBMISSION),--submission $(SUBMISSION),)
 
+## Run one model baseline: make baseline MODEL=claude-sonnet-4-6
+baseline: ## Run baseline; MODEL=<id>  or  MODEL=--all [CONCURRENCY=N]
+	tsx baselines/run-baseline.ts \
+	  $(if $(filter --all,$(MODEL)),--all,--model $(MODEL)) \
+	  $(if $(CONCURRENCY),--concurrency $(CONCURRENCY),)
+
 ## Validate task/ package (run --fix to regenerate)
 package-task: ## Validate task/ package integrity
 	tsx scripts/package-task.ts
