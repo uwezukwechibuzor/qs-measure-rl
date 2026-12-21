@@ -15,9 +15,9 @@ export function measure(req: MeasureRequest): MeasureResult { ... }
 
 | field | type | description |
 |---|---|---|
-| `family` | `'boq' \| 'area' \| 'costplan' \| 'boq-extract'` | measurement family |
+| `family` | `'boq' \| 'area' \| 'costplan' \| 'boq-extract' \| 'boq-extract-dxf'` | measurement family |
 | `ruleset` | `string` | ruleset id, e.g. `'qsrl-nrm2'` |
-| `model` | `BuildingModel \| AreaModel \| CostPlanInput \| DrawingDescription` | input model |
+| `model` | `BuildingModel \| AreaModel \| CostPlanInput \| DrawingDescription \| DxfDrawing` | input model |
 
 `MeasureResult` has two fields:
 
@@ -118,11 +118,47 @@ The description text uses these conventions:
 The standard measurement rules (threshold deductions, reveals, centre-line girth,
 internal wall two-sided measurement, etc.) all apply — the same as for the `boq` family.
 
+### DXF Drawing extraction (`boq-extract-dxf`)
+
+Model: `DxfDrawing` with `kind: 'dxf'` and `content` — an ASCII DXF R12-compatible
+string.  All coordinates are in millimetres (`$INSUNITS = 4`).
+
+Your implementation must:
+1. Parse the DXF entity list to extract the building geometry and annotations.
+2. Construct a `BuildingModel` from the parsed data.
+3. Call your BOQ measurement logic with the constructed model and the given ruleset.
+
+**Canonical layer naming convention:**
+
+| Layer name pattern | Entity | Meaning |
+|---|---|---|
+| `EXT-WALLS` | `LWPOLYLINE` (closed, CCW) | External wall outer-face outline |
+| `INT-WALL-{id}-{thickness}` | `LINE` | Internal wall centre line; `id` → `wall-{id}` |
+| `EXT-OPEN-{w}-{TYPE}-{W}x{H}` | `INSERT` | External opening on wall `w` (0=south … 3=west) |
+| `INT-OPEN-{id}-{TYPE}-{W}x{H}` | `INSERT` | Opening on internal wall `wall-{id}` |
+| `BLDG-STOREY` | `TEXT` (group code 1) | Storey height in mm |
+| `BLDG-EXT-T` | `TEXT` (group code 1) | External wall thickness in mm |
+| `BLDG-FOUND` | `TEXT` (group code 1) | `DEPTH:nnn,WIDTH:nnn` strip foundation |
+
+`TYPE` is `WINDOW` or `DOOR` (case-insensitive); `W` and `H` are integer mm widths and heights.
+
+**distanceFromStart** for external openings is derived from the INSERT world position:
+- Wall 0 (south, →): `dist = INSERT_X`
+- Wall 1 (east,  ↑): `dist = INSERT_Y`
+- Wall 2 (north, ←): `dist = buildingWidth − INSERT_X`
+- Wall 3 (west,  ↓): `dist = buildingDepth − INSERT_Y`
+
+For internal NS walls: `dist = INSERT_Y − segment.startMm.y`; for EW walls: `dist = INSERT_X − segment.startMm.x`.
+
+**DXF coordinate strings** may be floating-point (e.g. `"4500.0"`). Convert to BigInt mm by rounding half-up using string arithmetic — do not use `parseFloat` or `Math.*`.
+
+The measurement rules are the same as `boq` and `boq-extract` once the model is built.
+
 ## Scoring
 
 Your `measure()` is called once per (case, ruleset) pair. Each item is compared
 exactly (quantity string + unit code). Your score is the fraction of items
-exactly correct. Family weights: BOQ 35%, extract 15%, area 25%, cost-plan 25%.
+exactly correct. Family weights: BOQ 30%, extract 10%, DXF extract 15%, area 25%, cost-plan 20%.
 
 ## Examples
 

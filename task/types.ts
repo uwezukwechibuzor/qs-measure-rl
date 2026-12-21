@@ -1,7 +1,7 @@
 // Public type definitions for the QSRL measurement task.
 // All integer fields are BigInt (mm, mm², pence). No floats in src/.
 
-export type Family = 'boq' | 'area' | 'costplan' | 'boq-extract';
+export type Family = 'boq' | 'area' | 'costplan' | 'boq-extract' | 'boq-extract-dxf';
 
 export type Unit = 'm' | 'm2' | 'm3' | 'nr' | 't' | 'kg' | 'l' | 'h' | 'sum';
 
@@ -105,12 +105,21 @@ export interface DrawingDescription {
   text: string;
 }
 
+// ── DxfDrawing ────────────────────────────────────────────────────────────────
+// ASCII DXF file content (R12-compatible). Coordinates in mm (INSUNITS=4).
+// See TASK.md §"DXF Drawing extraction" for the canonical layer naming convention.
+
+export interface DxfDrawing {
+  kind: 'dxf';
+  content: string;
+}
+
 // ── Public API ────────────────────────────────────────────────────────────────
 
 export interface MeasureRequest {
   family: Family;
   ruleset: string;
-  model: BuildingModel | AreaModel | CostPlanInput | DrawingDescription;
+  model: BuildingModel | AreaModel | CostPlanInput | DrawingDescription | DxfDrawing;
 }
 
 export interface MeasureResult {

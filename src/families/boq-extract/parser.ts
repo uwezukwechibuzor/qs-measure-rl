@@ -1,4 +1,5 @@
-import type { BuildingModel, Opening, InternalWall, Room, Point } from '../../types.js';
+import type { BuildingModel, Opening, InternalWall, Point } from '../../types.js';
+import { buildRoomsFromWalls } from './rooms.js';
 
 function parseMm(s: string): bigint {
   return BigInt(s.replace(/[\s,]/g, ''));
@@ -71,56 +72,7 @@ export function parseDrawingDescription(text: string): BuildingModel {
 
   // ── Build room outlines ──────────────────────────────────────────────────────
 
-  // NS wall zones (x ranges to skip)
-  const nsWallRanges = parsedWalls
-    .filter(p => p.orientation === 'NS')
-    .map(p => ({ lo: p.centreMm - p.thicknessMm / 2n, hi: p.centreMm + p.thicknessMm / 2n }));
-
-  // EW wall zones (y ranges to skip)
-  const ewWallRanges = parsedWalls
-    .filter(p => p.orientation === 'EW')
-    .map(p => ({ lo: p.centreMm - p.thicknessMm / 2n, hi: p.centreMm + p.thicknessMm / 2n }));
-
-  // X boundaries: west interior, NS wall faces, east interior
-  const xBounds: bigint[] = [extWallT];
-  for (const r of nsWallRanges) { xBounds.push(r.lo, r.hi); }
-  xBounds.push(widthMm - extWallT);
-  xBounds.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-
-  // Y boundaries: south interior, EW wall faces, north interior
-  const yBounds: bigint[] = [extWallT];
-  for (const r of ewWallRanges) { yBounds.push(r.lo, r.hi); }
-  yBounds.push(depthMm - extWallT);
-  yBounds.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-
-  const rooms: Room[] = [];
-  const colLabels = 'abcdefghijklmnopqrstuvwxyz';
-  let colIdx = 0;
-  let rowIdx = 0;
-
-  const xCols: Array<{ x1: bigint; x2: bigint; col: string }> = [];
-  for (let i = 0; i + 1 < xBounds.length; i++) {
-    const x1 = xBounds[i] as bigint;
-    const x2 = xBounds[i + 1] as bigint;
-    if (nsWallRanges.some(r => r.lo === x1 && r.hi === x2)) continue;
-    xCols.push({ x1, x2, col: colLabels[colIdx++] ?? 'a' });
-  }
-
-  for (let j = 0; j + 1 < yBounds.length; j++) {
-    const y1 = yBounds[j] as bigint;
-    const y2 = yBounds[j + 1] as bigint;
-    if (ewWallRanges.some(r => r.lo === y1 && r.hi === y2)) continue;
-    for (const { x1, x2, col } of xCols) {
-      rooms.push({
-        id: `room-${col}${rowIdx}`,
-        outline: [
-          { x: x1, y: y1 }, { x: x2, y: y1 },
-          { x: x2, y: y2 }, { x: x1, y: y2 },
-        ],
-      });
-    }
-    rowIdx++;
-  }
+  const rooms = buildRoomsFromWalls(widthMm, depthMm, extWallT, internalWalls);
 
   // ── Parse openings ───────────────────────────────────────────────────────────
 

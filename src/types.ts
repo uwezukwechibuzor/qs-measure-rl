@@ -1,4 +1,4 @@
-export type Family = 'boq' | 'area' | 'costplan' | 'boq-extract';
+export type Family = 'boq' | 'area' | 'costplan' | 'boq-extract' | 'boq-extract-dxf';
 
 export type Unit = 'm' | 'm2' | 'm3' | 'nr' | 't' | 'kg' | 'l' | 'h' | 'sum';
 
@@ -113,12 +113,22 @@ export interface DrawingDescription {
   text: string;
 }
 
+// ── DxfDrawing ────────────────────────────────────────────────────────────────
+// ASCII DXF file content (R12-compatible).  Used by the boq-extract-dxf family.
+// Coordinates must be in millimetres (DXF INSUNITS = 4).
+// See canonical layer naming convention in src/families/boq-extract-dxf/dxf-parser.ts.
+
+export interface DxfDrawing {
+  kind: 'dxf';
+  content: string;  // full DXF ASCII text
+}
+
 // ── Public API ────────────────────────────────────────────────────────────────
 
 export interface MeasureRequest {
   family: Family;
   ruleset: string;  // e.g. "qsrl-nrm2@1.0"
-  model: BuildingModel | AreaModel | CostPlanInput | DrawingDescription;
+  model: BuildingModel | AreaModel | CostPlanInput | DrawingDescription | DxfDrawing;
 }
 
 export interface MeasureResult {

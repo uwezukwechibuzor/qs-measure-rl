@@ -2,7 +2,7 @@
 
 A multi-standard construction measurement RL environment. Models receive a building model and a named measurement standard, and must produce a bill of quantities, floor-area schedule, or elemental cost plan according to the correct rules.
 
-**TL;DR** — 6 real-world measurement standards, 4 output families (BOQ / BOQ-extract / area / cost-plan), 22 test cases including adversarial traps and text-schedule extraction, all arithmetic in integer BigInt. Run `npm run verify` to check everything.
+**TL;DR** — 6 real-world measurement standards, 5 output families (BOQ / BOQ-extract / BOQ-extract-DXF / area / cost-plan), 24 test cases including adversarial traps, text-schedule extraction, and DXF drawing parsing, all arithmetic in integer BigInt. Run `npm run verify` to check everything.
 
 ---
 
@@ -89,7 +89,19 @@ The `boq-extract` family adds an interpretation step before measurement: the mod
 | Room generation | Enumerate rooms manually | Derive from wall face intersections |
 | Opening host wall | Assume all openings are external | Map elevation sections to `ext-0/1/2/3`, wall sections to `wall-*` |
 
-The measurement rules are identical to `boq` once the model is reconstructed.
+### DXF drawing traps (boq-extract-dxf)
+
+The `boq-extract-dxf` family parses an ASCII DXF drawing instead of a text schedule.  Same measurement rules apply; the challenge is reading layer names and coordinates.
+
+| Trap | Naive mistake | Correct approach |
+|---|---|---|
+| Coordinate format | Use `parseFloat()` / `Math.round()` | String-arithmetic rounding to BigInt mm |
+| Wall index from layer | Hard-code wall 0 = south | Parse `EXT-OPEN-{w}-…` where w=0…3 |
+| distanceFromStart (north wall) | Use INSERT_X directly | `dist = buildingWidth − INSERT_X` |
+| distanceFromStart (west wall) | Use INSERT_Y directly | `dist = buildingDepth − INSERT_Y` |
+| Internal wall openings | Treat all openings as external | Layer prefix `INT-OPEN` → `wall-{id}` host |
+
+The measurement rules are identical to `boq` once the DXF model is reconstructed.
 
 ### Cost-plan traps (NRM1 oncost order)
 
@@ -123,7 +135,7 @@ Typical patterns in naïve models:
 The grader (`scripts/grade.ts`) scores each submission:
 
 - **Item-level partial credit**: fraction of items with exact (quantity, unit) match
-- **Family weights**: BOQ 35%, BOQ-extract 15%, area 25%, cost-plan 25%
+- **Family weights**: BOQ 30%, BOQ-extract 10%, BOQ-extract-DXF 15%, area 25%, cost-plan 20%
 - **BOQ cross-standard minimum**: the cross-standard category carries at least 30% of BOQ weight
 - **Binary reward**: 1.0 iff every item is exactly correct; otherwise 0.0
 
@@ -222,10 +234,11 @@ The verifier container uses `network_mode: none`, `read_only: true`, `cap_drop: 
 rulesets/           YAML ruleset definitions (the rulesets are data, not code)
 src/                Reference TypeScript implementation
   families/
-    boq/            Bill-of-quantities engine and params
-    boq-extract/    Text-schedule parser → BOQ engine
-    area/           Floor-area engine and params
-    costplan/       Elemental cost-plan engine
+    boq/              Bill-of-quantities engine and params
+    boq-extract/      Text-schedule parser → BOQ engine
+    boq-extract-dxf/  DXF drawing parser → BOQ engine
+    area/             Floor-area engine and params
+    costplan/         Elemental cost-plan engine
   geometry/         Integer-mm polygon geometry (BigInt)
   arith/            Rounding utilities (BigInt)
   ruleset/          YAML loader and schema
