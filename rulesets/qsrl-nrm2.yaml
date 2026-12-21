@@ -88,17 +88,14 @@ rules:
       girthMethod: room-perimeters
 
   - id: OPENINGS.PLASTER
-    # PARAMETER REVIEW REQUIRED: NRM2 §28 Note 3 (p.257) states no deduction for
-    # voids ≤ 1m². Current thresholdMm2 500000 (0.5m²) is WRONG — should be
-    # 1000000 (1.0m²). Fixture re-measurement required before changing this param.
-    sourceRef: NRM2 Section 28 Note 3 (no deduction for voids ≤ 1m² in finishes)
+    sourceRef: NRM2 Section 28 Note 3 p.257 (no deduction for voids ≤ 1m² in finishes)
     status: draft
     validatedBy: null
     validatedOn: null
     params:
       openingScope: all
       deductMethod: gt-threshold
-      thresholdMm2: 500000
+      thresholdMm2: 1000000
       twoSided: true
       reveals: true
       frameAllowanceMm: 0

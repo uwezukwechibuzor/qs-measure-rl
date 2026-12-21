@@ -24,15 +24,11 @@
 //   Centreline girth: 2(3000+2000)−4×150 = 9400 mm
 //   External girth:   10 000 mm
 //
-//                       NRM2/SMM7       BESMM4
-//   WALL.BLOCK.EXT  22 059 500 mm²    21 808 700 mm²
-//                 → 22.06 m²        → 21.81 m²
-//   RENDER.EXT     23 499 500 mm²    23 248 700 mm²
-//                 → 23.50 m²        → 23.25 m²
-//   PLASTER.INT    20 994 800 mm²    20 992 100 mm²
-//                 → 20.99 m²        → 20.99 m²
-//   LINTEL NRM2     1 nr              2 nr
-//   LINTEL SMM7     0.80 m (not 1!)
+//                       NRM2            SMM7            BESMM4
+//   WALL.BLOCK.EXT  22.06 m²        22.06 m²        21.81 m²
+//   RENDER.EXT      23.50 m²        23.50 m²        23.25 m²
+//   PLASTER.INT     21.12 m²        20.99 m²        20.99 m²
+//   LINTEL           1 nr            0.80 m (not 1!) 2 nr
 //   SCREED           4.59 m²
 //   SKIRTING         8.80 m
 //   EXCAV/CONC       3.38 m³
@@ -41,7 +37,12 @@
 //   scaled=2205, rem=950 000; 950 000×2=1 900 000 ≥ 1 000 000 → round UP → 2206 → 22.06 ✓
 // Working RENDER.EXT NRM2: 10 000×2400 − 500 500 = 23 499 500; ×100/1 000 000 = 2349.95
 //   scaled=2349, rem=950 000 → round UP → 2350 → 23.50 ✓
-// Working PLASTER.INT NRM2: 8800×2400 − 125 200 = 20 994 800; ×100/1 000 000 = 2099.48
+// Working PLASTER.INT NRM2 (threshold 1 000 000 mm² per §28 Note 3):
+//   w1 (500 500 mm²) NOT > 1 000 000 → NOT deducted by NRM2
+//   8800×2400 = 21 120 000 mm² = 21.12 m²
+// Working PLASTER.INT SMM7/BESMM4 (threshold 500 000/250 000 mm²):
+//   w1 (500 500) > 500 000 (SMM7) → still deducted
+//   8800×2400 − 125 200 = 20 994 800; ×100/1 000 000 = 2099.48
 //   scaled=2099, rem=480 000; 480 000×2=960 000 < 1 000 000 → NO round up → 2099 → 20.99 ✓
 // Working EXCAV: 9400×600×600 = 3 384 000 000; ×100/1 000 000 000 = 338.4
 //   scaled=338, rem=400 000 000; 800 000 000 < 1 000 000 000 → 338 → 3.38 ✓
@@ -96,7 +97,7 @@ export const expectedNrm2 = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '22.06', sourceRef: 'NRM2 Section 14.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00',  sourceRef: 'NRM2 Section 14.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '23.50', sourceRef: 'NRM2 Section 14.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '20.99', sourceRef: 'NRM2 Section 28' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '21.12', sourceRef: 'NRM2 Section 28' },
   'LINTEL':         { unit: 'nr' as const, quantity: '1',     sourceRef: 'NRM2 Section 14.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '4.59',  sourceRef: 'NRM2 Section 28' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '8.80',  sourceRef: 'NRM2 Section 28' },

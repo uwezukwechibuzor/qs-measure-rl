@@ -25,7 +25,7 @@ most common value across rulesets are marked **bold**.
 | `OPENINGS.PLASTER` | `frameAllowanceMm` | 0 | 0 | 0 |
 | `OPENINGS.PLASTER` | `openingScope` | "all" | "all" | "all" |
 | `OPENINGS.PLASTER` | `reveals` | true | true | true |
-| `OPENINGS.PLASTER` | `thresholdMm2` | **250000** | 500000 | 500000 |
+| `OPENINGS.PLASTER` | `thresholdMm2` | 250000 | **1000000** | **500000** |
 | `OPENINGS.PLASTER` | `twoSided` | true | true | true |
 | `OPENINGS.WALLING` | `deductMethod` | "gt-threshold" | "gt-threshold" | "gt-threshold" |
 | `OPENINGS.WALLING` | `openingScope` | "external" | "external" | "external" |

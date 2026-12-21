@@ -55,13 +55,21 @@
 //
 //   PLASTER.INT base = 21 600 × 2 400 = 51 840 000 mm²
 //
-//   NRM2 deductions (net = opening − (2h+w)×t for ext, t=300):
-//     a2 (1 000×501): 501 000 − (2×501+1 000)×300 = 501 000 − 600 600 = −99 600 (adds!)
-//     b1 (800×800):   640 000 − (2×800+800)×300  = 640 000 − 720 000 = −80 000 (adds!)
-//     c1 (1 200×1 200): 1 440 000 − (2×1 200+1 200)×300 = 1 440 000−1 080 000 = 360 000
-//     d1 (900×2 100):  1 890 000 − (2×2 100+900)×300  = 1 890 000−1 530 000 = 360 000
-//     NRM2 total net = −99 600 − 80 000 + 360 000 + 360 000 = 540 400 mm²
-//   PLASTER.INT NRM2 = 51 840 000 − 540 400 = 51 299 600 mm² = 51.30 m²
+//   NRM2 deductions (threshold 1 000 000 mm² per §28 Note 3):
+//     a2 (501 000) NOT > 1 000 000 → NOT deducted
+//     b1 (640 000) NOT > 1 000 000 → NOT deducted
+//     c1 (1 200×1 200): 1 440 000 − (2×1 200+1 200)×300 = 360 000
+//     d1 (900×2 100):  1 890 000 − (2×2 100+900)×300  = 360 000
+//     NRM2 total net = 720 000 mm²
+//   PLASTER.INT NRM2 = 51 840 000 − 720 000 = 51 120 000 mm² = 51.12 m²
+//
+//   SMM7 deductions (threshold 500 000 mm²):
+//     a2 (1 000×501): 501 000 − (2×501+1 000)×300 = −99 600 (adds!)
+//     b1 (800×800):   640 000 − (2×800+800)×300  = −80 000 (adds!)
+//     c1 (1 200×1 200): net = 360 000
+//     d1 (900×2 100):  net = 360 000
+//     SMM7 total net = 540 400 mm²
+//   PLASTER.INT SMM7 = 51 840 000 − 540 400 = 51 299 600 mm² = 51.30 m²
 //
 //   BESMM4 also a1, a4 (reveals > area → net negative):
 //     a1 (1 000×500): 500 000 − (2×500+1 000)×300 = 500 000−600 000 = −100 000 (adds!)
@@ -179,7 +187,7 @@ export const expectedNrm2 = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '50.25', sourceRef: 'NRM2 Section 14.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00',  sourceRef: 'NRM2 Section 14.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '53.13', sourceRef: 'NRM2 Section 14.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '51.30', sourceRef: 'NRM2 Section 28' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '51.12', sourceRef: 'NRM2 Section 28' },
   'LINTEL':         { unit: 'nr' as const, quantity: '4',     sourceRef: 'NRM2 Section 14.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '28.16', sourceRef: 'NRM2 Section 28' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '20.70', sourceRef: 'NRM2 Section 28' },

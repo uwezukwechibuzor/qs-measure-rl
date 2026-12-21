@@ -25,14 +25,13 @@
 //   External girth         20 000 mm; Centreline 18 800 mm; Internal 17 600 mm
 //   Room perimeter         17 600 mm; Room area 18 360 000 mm² (5400×3400)
 //
-//                               NRM2/SMM7       BESMM4
-//   WALL.BLOCK.EXT          44.52 m²        43.72 m²
-//   RENDER.EXT              47.40 m²        46.60 m²
-//   PLASTER.INT             42.30 m²        42.58 m²
-//   LINTEL                  NRM2:1nr        3nr
-//                           SMM7:1.30m
-//   SCREED                  18.36 m²        18.36 m²
-//   SKIRTING                17.60 m         17.60 m
+//                               NRM2            SMM7            BESMM4
+//   WALL.BLOCK.EXT          44.52 m²        44.52 m²        43.72 m²
+//   RENDER.EXT              47.40 m²        47.40 m²        46.60 m²
+//   PLASTER.INT             42.24 m²        42.30 m²        42.58 m²
+//   LINTEL                  1nr             1.30m           3nr
+//   SCREED                  18.36 m²        18.36 m²        18.36 m²
+//   SKIRTING                17.60 m         17.60 m         17.60 m
 //
 // Working:
 //   WALL.BLOCK.EXT  NRM2/SMM7: 18 800×2 400 − 600 000 = 44 520 000 mm² = 44.52 m²
@@ -41,11 +40,16 @@
 //   RENDER.EXT      NRM2/SMM7: 20 000×2 400 − 600 000 = 47 400 000 mm² = 47.40 m²
 //   RENDER.EXT      BESMM4:    20 000×2 400 − 1 400 000 = 46 600 000 mm² = 46.60 m²
 //
-//   PLASTER.INT with reveals (reveals reduce net deduction):
-//     ABOVE net  = 600 000 − (2×600+1000)×300 = 600 000 − 660 000 = −60 000 mm²
-//     Net is negative: reveals > opening face area (reveals ADD to plaster)
-//   PLASTER.INT NRM2/SMM7: 42 240 000 − (−60 000) = 42 300 000 mm² = 42.30 m²
+//   PLASTER.INT NRM2 (threshold 1 000 000 mm² per §28 Note 3):
+//     ABOVE (600 000) NOT > 1 000 000 → NOT deducted by NRM2
+//     PLASTER.INT NRM2 = 42 240 000 mm² = 42.24 m²
 //
+//   PLASTER.INT SMM7 (threshold 500 000 mm²):
+//     ABOVE net  = 600 000 − (2×600+1000)×300 = 600 000 − 660 000 = −60 000 mm²
+//     Net negative: reveals > opening area (reveals ADD to plaster)
+//     PLASTER.INT SMM7: 42 240 000 − (−60 000) = 42 300 000 mm² = 42.30 m²
+//
+//   PLASTER.INT BESMM4 (threshold 250 000 mm²):
 //     AT net    = 500 000 − (2×500+1000)×300 = 500 000 − 600 000 = −100 000 mm²
 //     BETWEEN net= 300 000 − (2×500+600)×300 = 300 000 − 480 000 = −180 000 mm²
 //   PLASTER.INT BESMM4: 42 240 000 − (−60 000 − 100 000 − 180 000)
@@ -113,7 +117,7 @@ export const expectedNrm2 = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '44.52', sourceRef: 'NRM2 Section 14.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '0.00',  sourceRef: 'NRM2 Section 14.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '47.40', sourceRef: 'NRM2 Section 14.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '42.30', sourceRef: 'NRM2 Section 28' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '42.24', sourceRef: 'NRM2 Section 28' },
   'LINTEL':         { unit: 'nr' as const, quantity: '1',     sourceRef: 'NRM2 Section 14.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '18.36', sourceRef: 'NRM2 Section 28' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '17.60', sourceRef: 'NRM2 Section 28' },

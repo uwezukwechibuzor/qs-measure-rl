@@ -36,18 +36,22 @@
 // ── Dimension sheet ───────────────────────────────────────────────────────────
 //   Centreline girth  18 800 mm; External 20 000 mm; Room perimeter 23 900 mm
 //
-//                           NRM2/SMM7       BESMM4
-//   WALL.BLOCK.EXT          43.32 m²        43.02 m²
-//   WALL.BLOCK.INT          14.40 m²        14.40 m²
-//   RENDER.EXT              46.20 m²        45.90 m²
-//   PLASTER.INT             56.50 m²        56.68 m²
-//   LINTEL NRM2             2 nr            3 nr
-//   LINTEL SMM7             2.60 m
-//   SCREED                  17.51 m²        17.51 m²
-//   SKIRTING                23.90 m         23.90 m
-//   EXCAV/CONC               6.77 m³         6.77 m³
+//                           NRM2            SMM7            BESMM4
+//   WALL.BLOCK.EXT          43.32 m²        43.32 m²        43.02 m²
+//   WALL.BLOCK.INT          14.40 m²        14.40 m²        14.40 m²
+//   RENDER.EXT              46.20 m²        46.20 m²        45.90 m²
+//   PLASTER.INT             56.82 m²        56.50 m²        56.68 m²
+//   LINTEL                  2 nr            2.60 m          3 nr
+//   SCREED                  17.51 m²        17.51 m²        17.51 m²
+//   SKIRTING                23.90 m         23.90 m         23.90 m
+//   EXCAV/CONC               6.77 m³         6.77 m³         6.77 m³
 //
-// Working PLASTER.INT NRM2 = 57 360 000 − 540 000 − 320 000 = 56 500 000 mm² = 56.50 m²
+// Working PLASTER.INT NRM2 (threshold 1 000 000 mm² per §28 Note 3):
+//   bl1 (960 000 mm²) NOT > 1 000 000 → NOT deducted by NRM2
+//   NRM2 = 57 360 000 − 540 000 = 56 820 000 mm² = 56.82 m²
+// Working PLASTER.INT SMM7 (threshold 500 000 mm²):
+//   bl1 (960 000 mm²) > 500 000 → still deducted by SMM7
+//   SMM7 = 57 360 000 − 540 000 − 320 000 = 56 500 000 mm² = 56.50 m²
 // Working PLASTER.INT BESMM4 = 57 360 000 − (−180 000) − 540 000 − 320 000
 //   = 57 360 000 − 680 000 = 56 680 000 mm² = 56.68 m²
 // ──────────────────────────────────────────────────────────────────────────────
@@ -125,7 +129,7 @@ export const expectedNrm2 = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '43.32', sourceRef: 'NRM2 Section 14.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '14.40', sourceRef: 'NRM2 Section 14.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '46.20', sourceRef: 'NRM2 Section 14.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '56.50', sourceRef: 'NRM2 Section 28' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '56.82', sourceRef: 'NRM2 Section 28' },
   'LINTEL':         { unit: 'nr' as const, quantity: '2',     sourceRef: 'NRM2 Section 14.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '17.51', sourceRef: 'NRM2 Section 28' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '23.90', sourceRef: 'NRM2 Section 28' },

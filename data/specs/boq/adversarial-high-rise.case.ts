@@ -69,13 +69,17 @@
 //     w1 (2 000×3 000, ext t=300): net = 6 000 000 − (2×3 000+2 000)×300 = 3 600 000
 //     w2: same = 3 600 000
 //     w3 (1 500×3 000, ext t=300): net = 4 500 000 − (2×3 000+1 500)×300 = 2 250 000
-//     sm2 (501×1 000, ext t=300):  net = 501 000 − (2×1 000+501)×300 = −249 300 (adds!)
 //     d1 (1 200×2 400, ext t=300): net = 2 880 000 − (2×2 400+1 200)×300 = 1 080 000
 //     d2: same = 1 080 000
 //     d3 (900×2 100, int t=100, 2×): net = 1 890 000×2 − (2×2 100+900)×100×2 = 2 760 000
-//     NRM2 total net = 3 600 000+3 600 000+2 250 000+(−249 300)+1 080 000+1 080 000+2 760 000
-//                    = 14 120 700 mm²
-//   PLASTER.INT NRM2 = 173 760 000 − 14 120 700 = 159 639 300 mm² = 159.64 m²
+//     sm2 (501×1 000=501 000 mm²) NOT > 1 000 000 → NOT deducted by NRM2 (§28 Note 3)
+//     NRM2 total net = 3 600 000+3 600 000+2 250 000+1 080 000+1 080 000+2 760 000
+//                    = 14 370 000 mm²
+//   PLASTER.INT NRM2 = 173 760 000 − 14 370 000 = 159 390 000 mm² = 159.39 m²
+//
+//   PLASTER.INT SMM7 (threshold 500 000 mm²; sm2 still deducted):
+//     sm2 net = −249 300 (adds!); SMM7 total net = 14 120 700 mm²
+//   PLASTER.INT SMM7 = 173 760 000 − 14 120 700 = 159 639 300 mm² = 159.64 m²
 //
 //     w4 (600×800, ext t=300): net = 480 000 − (2×800+600)×300 = −180 000 (adds!)
 //     BESMM4 total net = 14 120 700 + (−180 000) = 13 940 700 mm²
@@ -152,7 +156,7 @@ export const expectedNrm2 = {
   'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '105.88', sourceRef: 'NRM2 Section 14.1' },
   'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '48.06',  sourceRef: 'NRM2 Section 14.1' },
   'RENDER.EXT':     { unit: 'm2' as const, quantity: '111.64', sourceRef: 'NRM2 Section 14.2' },
-  'PLASTER.INT':    { unit: 'm2' as const, quantity: '159.64', sourceRef: 'NRM2 Section 28' },
+  'PLASTER.INT':    { unit: 'm2' as const, quantity: '159.39', sourceRef: 'NRM2 Section 28' },
   'LINTEL':         { unit: 'nr' as const, quantity: '7',      sourceRef: 'NRM2 Section 14.1' },
   'SCREED':         { unit: 'm2' as const, quantity: '39.42',  sourceRef: 'NRM2 Section 28' },
   'SKIRTING':       { unit: 'm'  as const, quantity: '32.00',  sourceRef: 'NRM2 Section 28' },

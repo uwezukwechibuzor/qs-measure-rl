@@ -69,9 +69,9 @@ describe('adversarial-thresholds: opening deduction boundary [boq-adv]', () => {
     expect(r.items['WALL.BLOCK.EXT']?.quantity).toBe('43.72');
   });
 
-  it('[nrm2] PLASTER.INT negative net from reveals (thick wall) increases area', () => {
+  it('[nrm2] PLASTER.INT no deductions (ABOVE=600000 < 1000000 threshold)', () => {
     const r = result('qsrl-nrm2', thresholds.model);
-    expect(r.items['PLASTER.INT']?.quantity).toBe('42.30');
+    expect(r.items['PLASTER.INT']?.quantity).toBe('42.24');
   });
 
   it('[besmm4] PLASTER.INT three negative-net openings each add to plaster', () => {
@@ -128,17 +128,17 @@ describe('adversarial-two-sided: internal openings deducted from both faces [boq
 
 describe('adversarial-reveals: different wall thicknesses produce different reveals [boq-adv]', () => {
   it('[nrm2] PLASTER.INT does not apply reveals to w1 (below threshold)', () => {
-    // If w1 reveals were wrongly applied: 56.50 + reveals(w1) ≠ 56.50
-    expect(result('qsrl-nrm2', reveals.model).items['PLASTER.INT']?.quantity).toBe('56.50');
+    // If w1 reveals were wrongly applied: 56.82 + reveals(w1) ≠ 56.82
+    expect(result('qsrl-nrm2', reveals.model).items['PLASTER.INT']?.quantity).toBe('56.82');
   });
 
   it('[besmm4] PLASTER.INT includes w1 net (−180 000, adds to plaster)', () => {
     expect(result('qsrl-besmm4', reveals.model).items['PLASTER.INT']?.quantity).toBe('56.68');
   });
 
-  it('[nrm2] PLASTER.INT uses t_int=250 for bl1 not t_ext=300', () => {
-    // If t_ext=300 were used for bl1: net = 1920000−3200×300 = −1152000 (wrong, too big a save)
-    expect(result('qsrl-nrm2', reveals.model).items['PLASTER.INT']?.quantity).toBe('56.50');
+  it('[nrm2] PLASTER.INT does not deduct bl1 (960000 < 1000000 threshold)', () => {
+    // bl1 (960 000 mm²) is below NRM2 1 000 000 mm² threshold (§28 Note 3) — not deducted
+    expect(result('qsrl-nrm2', reveals.model).items['PLASTER.INT']?.quantity).toBe('56.82');
   });
 
   it('[smm7] LINTEL measures 2.60 m (w2=1500 + bl1=1100 with bearing)', () => {
@@ -163,8 +163,8 @@ describe('adversarial-rounding: half-up 2dp, sum-then-round [boq-adv]', () => {
     expect(result('qsrl-nrm2', rounding.model).items['RENDER.EXT']?.quantity).toBe('23.50');
   });
 
-  it('[nrm2] PLASTER.INT does NOT round up (rem=480000 < 500000)', () => {
-    expect(result('qsrl-nrm2', rounding.model).items['PLASTER.INT']?.quantity).toBe('20.99');
+  it('[nrm2] PLASTER.INT no deductions (w1=500500 < 1000000 threshold)', () => {
+    expect(result('qsrl-nrm2', rounding.model).items['PLASTER.INT']?.quantity).toBe('21.12');
   });
 
   it('[smm7] LINTEL is 0.80 m not rounded up to 1.00 m', () => {

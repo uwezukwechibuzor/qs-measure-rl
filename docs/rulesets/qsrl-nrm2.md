@@ -113,7 +113,7 @@ Scope: per-item
 
 ### OPENINGS.PLASTER
 
-**Source:** NRM2 Section 28 Note 3 (no deduction for voids ≤ 1m² in finishes)  
+**Source:** NRM2 Section 28 Note 3 p.257 (no deduction for voids ≤ 1m² in finishes)  
 **Status:** draft  
 
 **Parameters:**
@@ -122,7 +122,7 @@ Scope: per-item
 |-----------|-------|
 | `openingScope` | `"all"` |
 | `deductMethod` | `"gt-threshold"` |
-| `thresholdMm2` | `500000` |
+| `thresholdMm2` | `1000000` |
 | `twoSided` | `true` |
 | `reveals` | `true` |
 | `frameAllowanceMm` | `0` |

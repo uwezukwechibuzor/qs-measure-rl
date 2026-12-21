@@ -49,7 +49,7 @@ export const expected = {
     'WALL.BLOCK.EXT': { unit: 'm2' as const, quantity: '105.88', sourceRef: 'NRM2 Section 14.1' },
     'WALL.BLOCK.INT': { unit: 'm2' as const, quantity: '48.06',  sourceRef: 'NRM2 Section 14.1' },
     'RENDER.EXT':     { unit: 'm2' as const, quantity: '111.64', sourceRef: 'NRM2 Section 14.2' },
-    'PLASTER.INT':    { unit: 'm2' as const, quantity: '159.64', sourceRef: 'NRM2 Section 28' },
+    'PLASTER.INT':    { unit: 'm2' as const, quantity: '159.39', sourceRef: 'NRM2 Section 28' },
     'LINTEL':         { unit: 'nr' as const, quantity: '7',      sourceRef: 'NRM2 Section 14.1' },
     'SCREED':         { unit: 'm2' as const, quantity: '39.42',  sourceRef: 'NRM2 Section 28' },
     'SKIRTING':       { unit: 'm'  as const, quantity: '32.00',  sourceRef: 'NRM2 Section 28' },
