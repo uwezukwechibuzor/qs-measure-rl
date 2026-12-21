@@ -1,4 +1,5 @@
 {
+  "extract-dxf-ambiguous.json": "sha256:12daf432c924ba5ce20ffa230c329346ce7095409ae8966fb0033898762465bc",
   "extract-dxf-high-rise.json": "sha256:57a11716c3f1bdc7adb8792495788543361bef190b7b2e475b6ec5d30a850ec1",
   "extract-dxf-terrace.json": "sha256:1658a463965af14fe347b1f0a33e327598aa785899fa1c7562f5e133da6b3e9f"
 }

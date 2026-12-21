@@ -8,6 +8,6 @@ export function measureBoqExtractDxf(req: MeasureRequest): MeasureResult {
   if (dxf.kind !== 'dxf') {
     throw new MeasureError('INVALID_MODEL', 'boq-extract-dxf family requires a dxf model');
   }
-  const building = parseDxfToModel(dxf.content);
+  const building = parseDxfToModel(dxf.content, dxf.tolerant === true);
   return measureBoq({ family: 'boq', ruleset: req.ruleset, model: building });
 }

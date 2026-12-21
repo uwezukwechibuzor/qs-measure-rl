@@ -1,0 +1,155 @@
+{
+  "name": "extract-dxf-ambiguous",
+  "family": "boq-extract-dxf",
+  "model": {
+    "kind": "dxf",
+    "tolerant": true,
+    "content": "0\nSECTION\n2\nENTITIES\n0\nLWPOLYLINE\n8\next-wall\n70\n1\n90\n4\n10\n0.0\n20\n0.0\n10\n8.0\n20\n0.0\n10\n8.0\n20\n5.0\n10\n0.0\n20\n5.0\n0\nLINE\n8\nint-wall-ns-100\n10\n4.0\n20\n0.275\n11\n4.0\n21\n4.725\n0\nINSERT\n8\next-open-0-window-1200x900\n2\nWIN\n10\n2.0\n20\n0.0\n0\nINSERT\n8\next-open-3-door-900x2100\n2\nDOOR\n10\n0.0\n20\n2.0\n0\nINSERT\n8\nint-open-phantom-window-500x600\n2\nWIN\n10\n5.0\n20\n2.5\n0\nSPLINE\n8\narch-detail\n70\n8\n71\n3\n72\n8\n73\n4\n74\n0\n0\nTEXT\n8\nbldg-h\n1\n3000\n10\n0.0\n20\n-0.5\n0\nTEXT\n8\nbldg-ext-t\n1\n275\n10\n0.0\n20\n-1.0\n0\nTEXT\n8\nbldg-found\n1\nDEPTH:800,WIDTH:500\n10\n0.0\n20\n-1.5\n0\nENDSEC\n0\nEOF"
+  },
+  "expected": {
+    "qsrl-nrm2": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "71.73",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "75.03",
+        "sourceRef": "NRM2 Section 14.2"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "26.70",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "96.76",
+        "sourceRef": "NRM2 Section 28"
+      },
+      "LINTEL": {
+        "unit": "nr",
+        "quantity": "2",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "32.71",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "31.60",
+        "sourceRef": "NRM2 Section 28"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "9.96",
+        "sourceRef": "NRM2 Section 5"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "9.96",
+        "sourceRef": "NRM2 Section 5"
+      }
+    },
+    "qsrl-smm7": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "71.73",
+        "sourceRef": "SMM7 F20.1"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "75.03",
+        "sourceRef": "SMM7 M20.1"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "26.70",
+        "sourceRef": "SMM7 F20.1"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "96.76",
+        "sourceRef": "SMM7 M60.1"
+      },
+      "LINTEL": {
+        "unit": "m",
+        "quantity": "2.70",
+        "sourceRef": "SMM7 G.20"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "32.71",
+        "sourceRef": "SMM7 M10.1"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "32.50",
+        "sourceRef": "SMM7 P20.1"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "9.96",
+        "sourceRef": "SMM7 D.20"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "9.96",
+        "sourceRef": "SMM7 E10.1"
+      }
+    },
+    "qsrl-besmm4": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "71.73",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "75.03",
+        "sourceRef": "NRM2 Section 14.2"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "26.70",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "96.76",
+        "sourceRef": "NRM2 Section 28"
+      },
+      "LINTEL": {
+        "unit": "nr",
+        "quantity": "2",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "32.71",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "31.60",
+        "sourceRef": "NRM2 Section 28"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "9.96",
+        "sourceRef": "NRM2 Section 5"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "9.96",
+        "sourceRef": "NRM2 Section 5"
+      }
+    }
+  },
+  "measuredBy": "hand measurement — dimension sheets in this file",
+  "checkedBy": null,
+  "provisional": true
+}

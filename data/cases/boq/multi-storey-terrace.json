@@ -1,0 +1,536 @@
+{
+  "name": "multi-storey-terrace",
+  "family": "boq",
+  "model": {
+    "kind": "building",
+    "storeyHeightMm": 3000,
+    "externalOutline": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 6000,
+        "y": 0
+      },
+      {
+        "x": 6000,
+        "y": 9000
+      },
+      {
+        "x": 0,
+        "y": 9000
+      }
+    ],
+    "externalWallThicknessMm": 300,
+    "internalWalls": [
+      {
+        "id": "wall-gf-ew1",
+        "thicknessMm": 150,
+        "rooms": [
+          "south-gf",
+          "north-gf"
+        ],
+        "segment": {
+          "startMm": {
+            "x": 300,
+            "y": 4500
+          },
+          "endMm": {
+            "x": 5700,
+            "y": 4500
+          }
+        }
+      }
+    ],
+    "openings": [
+      {
+        "id": "d-gf1",
+        "hostWallId": "ext-0",
+        "widthMm": 900,
+        "heightMm": 2100,
+        "type": "door",
+        "distanceFromStartMm": 1500
+      },
+      {
+        "id": "w-gf-west",
+        "hostWallId": "ext-3",
+        "widthMm": 900,
+        "heightMm": 1200,
+        "type": "window",
+        "distanceFromStartMm": 2000
+      },
+      {
+        "id": "w-gf-east",
+        "hostWallId": "ext-1",
+        "widthMm": 900,
+        "heightMm": 1200,
+        "type": "window",
+        "distanceFromStartMm": 2000
+      },
+      {
+        "id": "d-gf-int",
+        "hostWallId": "wall-gf-ew1",
+        "widthMm": 900,
+        "heightMm": 2100,
+        "type": "door",
+        "distanceFromStartMm": 2000
+      }
+    ],
+    "rooms": [
+      {
+        "id": "south-gf",
+        "outline": [
+          {
+            "x": 300,
+            "y": 300
+          },
+          {
+            "x": 5700,
+            "y": 300
+          },
+          {
+            "x": 5700,
+            "y": 4425
+          },
+          {
+            "x": 300,
+            "y": 4425
+          }
+        ]
+      },
+      {
+        "id": "north-gf",
+        "outline": [
+          {
+            "x": 300,
+            "y": 4575
+          },
+          {
+            "x": 5700,
+            "y": 4575
+          },
+          {
+            "x": 5700,
+            "y": 8700
+          },
+          {
+            "x": 300,
+            "y": 8700
+          }
+        ]
+      }
+    ],
+    "foundation": {
+      "depthMm": 750,
+      "widthMm": 600
+    },
+    "storeys": [
+      {
+        "id": "GF",
+        "storeyHeightMm": 3000,
+        "internalWalls": [
+          {
+            "id": "wall-gf-ew1",
+            "thicknessMm": 150,
+            "rooms": [
+              "south-gf",
+              "north-gf"
+            ],
+            "segment": {
+              "startMm": {
+                "x": 300,
+                "y": 4500
+              },
+              "endMm": {
+                "x": 5700,
+                "y": 4500
+              }
+            }
+          }
+        ],
+        "openings": [
+          {
+            "id": "d-gf1",
+            "hostWallId": "ext-0",
+            "widthMm": 900,
+            "heightMm": 2100,
+            "type": "door",
+            "distanceFromStartMm": 1500
+          },
+          {
+            "id": "w-gf-west",
+            "hostWallId": "ext-3",
+            "widthMm": 900,
+            "heightMm": 1200,
+            "type": "window",
+            "distanceFromStartMm": 2000
+          },
+          {
+            "id": "w-gf-east",
+            "hostWallId": "ext-1",
+            "widthMm": 900,
+            "heightMm": 1200,
+            "type": "window",
+            "distanceFromStartMm": 2000
+          },
+          {
+            "id": "d-gf-int",
+            "hostWallId": "wall-gf-ew1",
+            "widthMm": 900,
+            "heightMm": 2100,
+            "type": "door",
+            "distanceFromStartMm": 2000
+          }
+        ],
+        "rooms": [
+          {
+            "id": "south-gf",
+            "outline": [
+              {
+                "x": 300,
+                "y": 300
+              },
+              {
+                "x": 5700,
+                "y": 300
+              },
+              {
+                "x": 5700,
+                "y": 4425
+              },
+              {
+                "x": 300,
+                "y": 4425
+              }
+            ]
+          },
+          {
+            "id": "north-gf",
+            "outline": [
+              {
+                "x": 300,
+                "y": 4575
+              },
+              {
+                "x": 5700,
+                "y": 4575
+              },
+              {
+                "x": 5700,
+                "y": 8700
+              },
+              {
+                "x": 300,
+                "y": 8700
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UF",
+        "storeyHeightMm": 3000,
+        "internalWalls": [
+          {
+            "id": "wall-uf-ew1",
+            "thicknessMm": 100,
+            "rooms": [
+              "south-uf",
+              "mid-uf"
+            ],
+            "segment": {
+              "startMm": {
+                "x": 300,
+                "y": 3000
+              },
+              "endMm": {
+                "x": 5700,
+                "y": 3000
+              }
+            }
+          },
+          {
+            "id": "wall-uf-ew2",
+            "thicknessMm": 100,
+            "rooms": [
+              "mid-uf",
+              "north-uf"
+            ],
+            "segment": {
+              "startMm": {
+                "x": 300,
+                "y": 6000
+              },
+              "endMm": {
+                "x": 5700,
+                "y": 6000
+              }
+            }
+          }
+        ],
+        "openings": [
+          {
+            "id": "w-uf-south",
+            "hostWallId": "ext-0",
+            "widthMm": 900,
+            "heightMm": 1200,
+            "type": "window",
+            "distanceFromStartMm": 2000
+          },
+          {
+            "id": "w-uf-north",
+            "hostWallId": "ext-2",
+            "widthMm": 900,
+            "heightMm": 1200,
+            "type": "window",
+            "distanceFromStartMm": 2000
+          },
+          {
+            "id": "w-uf-east1",
+            "hostWallId": "ext-1",
+            "widthMm": 900,
+            "heightMm": 1200,
+            "type": "window",
+            "distanceFromStartMm": 1500
+          },
+          {
+            "id": "w-uf-east2",
+            "hostWallId": "ext-1",
+            "widthMm": 600,
+            "heightMm": 600,
+            "type": "window",
+            "distanceFromStartMm": 5000
+          },
+          {
+            "id": "d-uf-int1",
+            "hostWallId": "wall-uf-ew1",
+            "widthMm": 900,
+            "heightMm": 2100,
+            "type": "door",
+            "distanceFromStartMm": 2000
+          },
+          {
+            "id": "d-uf-int2",
+            "hostWallId": "wall-uf-ew2",
+            "widthMm": 900,
+            "heightMm": 2100,
+            "type": "door",
+            "distanceFromStartMm": 2000
+          }
+        ],
+        "rooms": [
+          {
+            "id": "south-uf",
+            "outline": [
+              {
+                "x": 300,
+                "y": 300
+              },
+              {
+                "x": 5700,
+                "y": 300
+              },
+              {
+                "x": 5700,
+                "y": 2950
+              },
+              {
+                "x": 300,
+                "y": 2950
+              }
+            ]
+          },
+          {
+            "id": "mid-uf",
+            "outline": [
+              {
+                "x": 300,
+                "y": 3050
+              },
+              {
+                "x": 5700,
+                "y": 3050
+              },
+              {
+                "x": 5700,
+                "y": 5950
+              },
+              {
+                "x": 300,
+                "y": 5950
+              }
+            ]
+          },
+          {
+            "id": "north-uf",
+            "outline": [
+              {
+                "x": 300,
+                "y": 6050
+              },
+              {
+                "x": 5700,
+                "y": 6050
+              },
+              {
+                "x": 5700,
+                "y": 8700
+              },
+              {
+                "x": 300,
+                "y": 8700
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "qsrl-nrm2": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "165.51",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "172.71",
+        "sourceRef": "NRM2 Section 14.2"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "85.86",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "252.12",
+        "sourceRef": "NRM2 Section 28"
+      },
+      "LINTEL": {
+        "unit": "nr",
+        "quantity": "9",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "88.83",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "80.60",
+        "sourceRef": "NRM2 Section 28"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "12.96",
+        "sourceRef": "NRM2 Section 5"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "12.96",
+        "sourceRef": "NRM2 Section 5"
+      }
+    },
+    "qsrl-smm7": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "165.51",
+        "sourceRef": "SMM7 F.10"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "172.71",
+        "sourceRef": "SMM7 M20.1"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "85.86",
+        "sourceRef": "SMM7 F.10"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "252.12",
+        "sourceRef": "SMM7 M60.1"
+      },
+      "LINTEL": {
+        "unit": "m",
+        "quantity": "10.80",
+        "sourceRef": "SMM7 G.20"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "88.83",
+        "sourceRef": "SMM7 M10.1"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "86.90",
+        "sourceRef": "SMM7 P20.1"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "12.96",
+        "sourceRef": "SMM7 D.20"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "12.96",
+        "sourceRef": "SMM7 E10.1"
+      }
+    },
+    "qsrl-besmm4": {
+      "WALL.BLOCK.EXT": {
+        "unit": "m2",
+        "quantity": "165.15",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "RENDER.EXT": {
+        "unit": "m2",
+        "quantity": "172.35",
+        "sourceRef": "NRM2 Section 14.2"
+      },
+      "WALL.BLOCK.INT": {
+        "unit": "m2",
+        "quantity": "85.86",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "PLASTER.INT": {
+        "unit": "m2",
+        "quantity": "252.30",
+        "sourceRef": "NRM2 Section 28"
+      },
+      "LINTEL": {
+        "unit": "nr",
+        "quantity": "10",
+        "sourceRef": "NRM2 Section 14.1"
+      },
+      "SCREED": {
+        "unit": "m2",
+        "quantity": "88.83",
+        "sourceRef": "NRM2 Section 29"
+      },
+      "SKIRTING": {
+        "unit": "m",
+        "quantity": "80.60",
+        "sourceRef": "NRM2 Section 28"
+      },
+      "EXCAV.TRENCH": {
+        "unit": "m3",
+        "quantity": "12.96",
+        "sourceRef": "NRM2 Section 5"
+      },
+      "CONC.FOUND": {
+        "unit": "m3",
+        "quantity": "12.96",
+        "sourceRef": "NRM2 Section 5"
+      }
+    }
+  },
+  "measuredBy": "hand measurement — dimension sheets in this file",
+  "checkedBy": null,
+  "provisional": true
+}

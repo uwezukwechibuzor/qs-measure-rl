@@ -1,4 +1,4 @@
-export type Family = 'boq' | 'area' | 'costplan' | 'boq-extract' | 'boq-extract-dxf';
+export type Family = 'boq' | 'area' | 'costplan' | 'boq-extract' | 'boq-extract-dxf' | 'reconcile';
 
 export type Unit = 'm' | 'm2' | 'm3' | 'nr' | 't' | 'kg' | 'l' | 'h' | 'sum';
 
@@ -35,18 +35,29 @@ export interface Room {
   outline: Point[];  // CCW, integer mm, axis-aligned rectilinear
 }
 
-export interface BuildingModel {
-  kind: 'building';
+// Per-storey data for multi-storey buildings.
+// Each storey shares the same externalOutline and externalWallThicknessMm as its BuildingModel.
+export interface Storey {
+  id: string;
   storeyHeightMm: bigint;
-  externalOutline: Point[];        // CCW polygon of external wall faces
-  externalWallThicknessMm: bigint;
   internalWalls: InternalWall[];
   openings: Opening[];
   rooms: Room[];
+}
+
+export interface BuildingModel {
+  kind: 'building';
+  storeyHeightMm: bigint;          // ground-floor height; used if storeys is absent
+  externalOutline: Point[];        // CCW polygon of external wall faces (same for all storeys)
+  externalWallThicknessMm: bigint;
+  internalWalls: InternalWall[];   // ground-floor walls; used if storeys is absent
+  openings: Opening[];             // ground-floor openings; used if storeys is absent
+  rooms: Room[];                   // ground-floor rooms; used if storeys is absent
   foundation: {
     depthMm: bigint;
     widthMm: bigint;  // trench width
   };
+  storeys?: Storey[];  // if present, overrides top-level internalWalls/openings/rooms
 }
 
 // ── AreaModel ─────────────────────────────────────────────────────────────────
@@ -120,7 +131,8 @@ export interface DrawingDescription {
 
 export interface DxfDrawing {
   kind: 'dxf';
-  content: string;  // full DXF ASCII text
+  content: string;   // full DXF ASCII text
+  tolerant?: boolean; // if true: accept lowercase layers, metre coordinates, missing annotations
 }
 
 // ── Public API ────────────────────────────────────────────────────────────────
@@ -134,4 +146,31 @@ export interface MeasureRequest {
 export interface MeasureResult {
   ruleset: string;
   items: Record<string, { unit: Unit; quantity: string; sourceRef: string }>;
+}
+
+// ── Reconcile API ─────────────────────────────────────────────────────────────
+// Cross-standard reconciliation: explains WHY two rulesets produce different
+// quantities for the same building model.
+
+export interface ReconcileRequest {
+  rulesetA: string;
+  rulesetB: string;
+  model: BuildingModel;
+}
+
+export interface ReconcileDiff {
+  itemCode: string;
+  unitA: Unit;
+  unitB: Unit;
+  quantityA: string;
+  quantityB: string;
+  causeParamKeys: string[];  // ruleset param keys responsible for the difference
+  deltaSign: 'A>B' | 'A<B' | 'equal' | 'unit-mismatch';
+}
+
+export interface ReconcileResult {
+  rulesetA: string;
+  rulesetB: string;
+  diffs: ReconcileDiff[];
+  matching: string[];  // item codes with identical quantities and units in both rulesets
 }

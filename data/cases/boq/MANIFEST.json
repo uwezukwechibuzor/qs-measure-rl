@@ -12,6 +12,8 @@
   "adversarial-thresholds.json": "sha256:82cabed30e74c04278f3d96d5b2fbf825e7a639391c41a5bd303f85406b70e09",
   "adversarial-two-sided.json": "sha256:a5063e3d98b90acf9856c796256e143d809f5c946793f1dc0ce8047628855fbb",
   "cross-standard.json": "sha256:f316f1cb5b41d232d09289e7fed05e0584e02e4b4894d61b930eaa92a7f1304f",
+  "l-shape-terrace.json": "sha256:0a12b673d7e1282ae1c6c2bded97273f807e4e75ce168ea9b00b0185b787dbf4",
+  "multi-storey-terrace.json": "sha256:343d4ecab6a18ac480ccf6f1bb9cb5704141de49e7ed00c7da8466d8c197f2ad",
   "single-room-box.json": "sha256:4cac1da5876d9e5233bd22a92152c85a6315891f610fbba5a8c5da48edaccdbc",
   "two-room-bungalow.json": "sha256:689f039740e03d24e4dc266482e2c16be50a7898683fb38314f2a59a11cbd21a"
 }
