@@ -2,7 +2,7 @@
 
 A multi-standard construction measurement RL environment. Models receive a building model and a named measurement standard, and must produce a bill of quantities, floor-area schedule, or elemental cost plan according to the correct rules.
 
-**TL;DR** — 6 real-world measurement standards, 3 output families (BOQ / area / cost-plan), 14 test cases including adversarial traps, all arithmetic in integer BigInt. Run `npm run verify` to check everything.
+**TL;DR** — 6 real-world measurement standards, 4 output families (BOQ / BOQ-extract / area / cost-plan), 22 test cases including adversarial traps and text-schedule extraction, all arithmetic in integer BigInt. Run `npm run verify` to check everything.
 
 ---
 
@@ -77,6 +77,20 @@ No fixture is `provisional: false` while any of its governing rules remain draft
 Naive: NIA = 43.15 m² (correct) but applying IPMS headroom gives 40.15 m².  
 Naive: IPMS 3 = 46.51 m² (correct) but subtracting columns gives 46.15 m².
 
+### Text-extraction traps (boq-extract)
+
+The `boq-extract` family adds an interpretation step before measurement: the model receives a free-text measurement schedule and must parse dimensions, internal walls, and openings before applying any ruleset rules.
+
+| Trap | Naive mistake | Correct approach |
+|---|---|---|
+| Storey height from text | Default to 2 400 mm (residential) | Read `Storey height:` line |
+| Foundation depth | Default to 600 mm strip | Read `depth … trench width …` line |
+| NS vs EW wall length | Swap E-W × N-S plan axes | NS wall spans N-S depth; EW wall spans E-W width |
+| Room generation | Enumerate rooms manually | Derive from wall face intersections |
+| Opening host wall | Assume all openings are external | Map elevation sections to `ext-0/1/2/3`, wall sections to `wall-*` |
+
+The measurement rules are identical to `boq` once the model is reconstructed.
+
 ### Cost-plan traps (NRM1 oncost order)
 
 | Oncost | Correct base | Common mistake |
@@ -109,7 +123,7 @@ Typical patterns in naïve models:
 The grader (`scripts/grade.ts`) scores each submission:
 
 - **Item-level partial credit**: fraction of items with exact (quantity, unit) match
-- **Family weights**: BOQ 50%, area 25%, cost-plan 25%
+- **Family weights**: BOQ 35%, BOQ-extract 15%, area 25%, cost-plan 25%
 - **BOQ cross-standard minimum**: the cross-standard category carries at least 30% of BOQ weight
 - **Binary reward**: 1.0 iff every item is exactly correct; otherwise 0.0
 
@@ -119,9 +133,10 @@ Output `reward.json`:
   "binary": false,
   "granular": 0.72,
   "byFamily": {
-    "boq":      { "score": 0.68, "byCategory": { "happy-path": 1.0, "cross-standard": 0.5, "adversarial": 0.4 } },
-    "area":     { "score": 0.80, "byCategory": { "happy-path": 0.8 } },
-    "costplan": { "score": 0.70, "byCategory": { "happy-path": 0.7 } }
+    "boq":         { "score": 0.68, "byCategory": { "happy-path": 1.0, "cross-standard": 0.5, "adversarial": 0.4 } },
+    "boq-extract": { "score": 0.60, "byCategory": { "happy-path": 0.6 } },
+    "area":        { "score": 0.80, "byCategory": { "happy-path": 0.8 } },
+    "costplan":    { "score": 0.70, "byCategory": { "happy-path": 0.7 } }
   },
   "failed": [ ... ]
 }
@@ -208,6 +223,7 @@ rulesets/           YAML ruleset definitions (the rulesets are data, not code)
 src/                Reference TypeScript implementation
   families/
     boq/            Bill-of-quantities engine and params
+    boq-extract/    Text-schedule parser → BOQ engine
     area/           Floor-area engine and params
     costplan/       Elemental cost-plan engine
   geometry/         Integer-mm polygon geometry (BigInt)
